@@ -39,6 +39,15 @@
 
     <FinalReviewDraftActionHolders :heading-level="headingLevelPlusOne" :final-review-draft="finalReviewDraft" />
 
+    <p class="mt-3 text-sm">
+      <Anchor
+        :href="finalReviewMailArchiveUrlBuilder(finalReviewDraft.rfcNumber ? String(finalReviewDraft.rfcNumber) : props.draftName)"
+        :class="ANCHOR_TAILWIND_STYLE">
+        Search mail archive
+        <GraphicsNewWindowIcon class="align-middle" />
+      </Anchor>
+    </p>
+
     <Heading :level="headingLevelPlusOne" :style-level="headingLevelPlusTwo"
       class="mt-3 mb-2 text-gray-600 dark:text-gray-200 font-semibold text-balance">
       Notes

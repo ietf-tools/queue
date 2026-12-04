@@ -5,6 +5,12 @@
       final review
       (formerly AUTH48)
     </Heading>
+    <p class="mx-2 text-sm">
+      <Anchor :href="finalReviewMailArchiveUrlBuilder(`C${props.cluster}`)" :class="ANCHOR_TAILWIND_STYLE">
+        Search mail archive for cluster {{ props.cluster }}
+        <GraphicsNewWindowIcon class="align-middle" />
+      </Anchor>
+    </p>
     <div class="mt-4 mb-8 pt-2 pb-3 px-2 sm:rounded-lg bg-gray-200 dark:bg-gray-800 text-sm max-w-md">
       <p class="font-bold px-1">Table of contents:</p>
       <ul class="leading-6 md:leading-7 mt-1 list-disc pl-6 text-black dark:text-white">
