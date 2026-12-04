@@ -174,6 +174,7 @@ const columns = [
         assignmentsByRoles: value,
         pendingActivities: data.row.original.pendingActivities,
         ianaStatus: data.row.original.ianaStatus,
+        finalReviewStartedAtIso: data.row.original.finalReviewStartedAtIso,
         hideLinkDetails: false,
         linkFinalReviewsBy: data.row.original.rfcNumber
           ? {
@@ -204,6 +205,7 @@ const columns = [
           assignmentsByRoles: row.assignmentsByRoles,
           pendingActivities: row.pendingActivities,
           ianaStatus: row.ianaStatus,
+          finalReviewStartedAtIso: row.finalReviewStartedAtIso,
           hideLinkDetails: false,
           linkFinalReviewsBy: row.rfcNumber
             ? {

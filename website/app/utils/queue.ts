@@ -1,4 +1,5 @@
 import { DateTime } from 'luxon'
+import type { VNode } from 'vue'
 import { finalReviewPathBuilder } from './url'
 import { type LabelCommon, type QueueCommonItem, type ThemeColorCommon } from './validators'
 import { Anchor, BaseBadge, TimeStamp } from '#components'
@@ -27,6 +28,7 @@ type RenderAssignmentsByRolesProps = {
   assignmentsByRoles: QueueCommonItem['assignmentsByRoles']
   pendingActivities: QueueCommonItem['pendingActivities']
   ianaStatus: QueueCommonItem['ianaStatus']
+  finalReviewStartedAtIso?: QueueCommonItem['finalReviewStartedAtIso']
   hideLinkDetails: boolean
   linkFinalReviewsBy:
     | { type: 'RFC_NUMBER'; rfcNumber: number }
@@ -37,6 +39,7 @@ export const renderAssignmentsByRoles = ({
   assignmentsByRoles,
   pendingActivities,
   ianaStatus,
+  finalReviewStartedAtIso,
   hideLinkDetails,
   linkFinalReviewsBy
 }: RenderAssignmentsByRolesProps) => {
@@ -64,6 +67,26 @@ export const renderAssignmentsByRoles = ({
     (assignmentByRole) => assignmentByRole.role === 'blocked'
   )
 
+  // A block withdraws the final_review_editor assignment, so the block alone would
+  // hide that the document is in Final Review.
+  const isBlockedInFinalReview =
+    isBlocked &&
+    Boolean(finalReviewStartedAtIso) &&
+    !assignmentsByRoles.some(
+      (assignmentsByRole) => assignmentsByRole.role === 'final_review_editor'
+    )
+
+  const finalReviewHref =
+    linkFinalReviewsBy.type === 'RFC_NUMBER'
+      ? rfcFinalReviewPathBuilder(linkFinalReviewsBy.rfcNumber)
+      : finalReviewPathBuilder(linkFinalReviewsBy.draftName)
+
+  const finalReviewLink = (badge: VNode) =>
+    h(Anchor, { href: finalReviewHref }, () => [
+      badge,
+      h('span', { class: 'underline text-xs ml-1' }, 'more details')
+    ])
+
   // https://github.com/ietf-tools/queue/issues/29#issuecomment-4144104259
   const isIANAHold =
     Boolean(ianaStatus?.slug === 'not_completed') &&
@@ -85,6 +108,15 @@ export const renderAssignmentsByRoles = ({
 
   return h('ul', { class: 'inline-flex flex-wrap items-center gap-1' }, [
     isIANAHold ? 'IANA hold' : undefined,
+    isBlockedInFinalReview && hideLinkDetails !== true
+      ? h(
+          'li',
+          { class: 'inline-flex flex-wrap items-center gap-1' },
+          finalReviewLink(
+            h(BaseBadge, { color: getRoleColor('final_review_editor') }, () => 'In Final Review')
+          )
+        )
+      : undefined,
     !isBlocked && pendingActivities
       ? pendingActivities
           .filter((pendingActivity) => {
@@ -125,16 +157,7 @@ export const renderAssignmentsByRoles = ({
 
       return h('li', { class: 'inline-flex flex-wrap items-center gap-1' }, [
         hideLinkDetails !== true && assignmentByRole.role === 'final_review_editor'
-          ? h(
-              Anchor,
-              {
-                href:
-                  linkFinalReviewsBy.type === 'RFC_NUMBER'
-                    ? rfcFinalReviewPathBuilder(linkFinalReviewsBy.rfcNumber)
-                    : finalReviewPathBuilder(linkFinalReviewsBy.draftName)
-              },
-              () => [badge, h('span', { class: 'underline text-xs ml-1' }, 'more details')]
-            )
+          ? finalReviewLink(badge)
           : badge,
         assignmentByRole.blockingReasons
           ? h(
