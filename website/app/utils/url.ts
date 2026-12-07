@@ -78,6 +78,9 @@ export const datatrackerDraftUrlBuilder = (draftName: string) => {
   return `${datatrackerUrlOrigin}/doc/${draftName}/` as const
 }
 
+export const finalReviewMailArchiveUrlBuilder = (query: string) =>
+  `https://mailarchive.ietf.org/arch/browse/auth48archive/?q=${encodeURIComponent(query)}`
+
 export const linkPreviewImageUrlBuilder = (
   widthPx: ImagePreviewHorizontalDimensions,
   heightPx: ImagePreviewVerticalDimensions
