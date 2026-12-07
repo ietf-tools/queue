@@ -47,6 +47,7 @@ import type { SortingState } from '@tanstack/vue-table'
 import { getVNodeText } from '../utils/vue'
 import Label from './Label.vue'
 import { finalReviewPathBuilder } from '~/utils/url'
+import { renderAssignmentsByRoles } from '~/utils/queue'
 import type { QueueCommonItem } from '~/utils/validators'
 
 type UseAsyncDataReturn = Awaited<ReturnType<typeof useAsyncData>>
@@ -66,6 +67,17 @@ const columnHelper = createColumnHelper<QueueCommonItem>()
 const sorting = ref<SortingState>([])
 
 const sortLeft = ['rfcNumber', 'name', 'labels', 'clusters']
+
+const renderStatus = (item: QueueCommonItem) =>
+  renderAssignmentsByRoles({
+    assignmentsByRoles: item.assignmentsByRoles,
+    pendingActivities: item.pendingActivities,
+    ianaStatus: item.ianaStatus,
+    hideLinkDetails: true,
+    linkFinalReviewsBy: item.rfcNumber
+      ? { type: 'RFC_NUMBER', rfcNumber: item.rfcNumber }
+      : { type: 'DRAFTNAME', draftName: item.name },
+  })
 
 const columns = [
   columnHelper.accessor('rfcNumber', {
@@ -105,6 +117,15 @@ const columns = [
       const aLabels = rowA.original.labels
       const bLabels = rowB.original.labels
       return sortLabels(aLabels, bLabels)
+    },
+  }),
+  columnHelper.accessor('assignmentsByRoles', {
+    header: 'Status',
+    cell: data => renderStatus(data.row.original),
+    sortingFn: (rowA, rowB) => {
+      const textA = getVNodeText(renderStatus(rowA.original)).replace(/\s+/g, ' ')
+      const textB = getVNodeText(renderStatus(rowB.original)).replace(/\s+/g, ' ')
+      return textA.localeCompare(textB)
     },
   }),
   columnHelper.accessor(
