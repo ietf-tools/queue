@@ -15,14 +15,18 @@ As streams approve documents for publication, they enter the [publication queue]
 * **Blocked**: The document is not moving forward. This can be for various reasons.
    - **Author Input Required**: The RPC is awaiting a reply from the author.
    - **Waiting for Action Holder**: The RPC is awaiting a reply from an action holder (for example, an Area Director).
+   - **Final Approval Pending**: The RPC is awaiting an author's approval of their edits.
    - **Reference Not Received**: The document has a normative reference to an Internet-Draft that is not yet in the queue.
    - **Reference Not Received (2nd Generation)**: The document has a normative reference to a document that normatively references an Internet-Draft that is not yet in the queue.
    - **Reference Not Received (3rd Generation)**: The document has a normative reference to a document that normatively references a document that normatively references an Internet-Draft that is not yet in the queue.
    - **Reference First Edit Incomplete**: The document has a normative reference to a document that is still in First Edit.
    - **Reference Second Edit Incomplete**: The document has a normative reference to a document that is still in Second Edit.
+   - **Reference Publish Incomplete**: The document has a normative reference to a document that is still in Final Review.
+   - **External Reference Not Received**: The document has a normative reference to a draft document from another standards development organization.
    - **IANA Hold**: The document has been edited and is awaiting completion of IANA actions. See [IANA's status page](https://www.iana.org/performance/ietf-draft-status).
    - **Stream Hold**: The document is being held per the request of the publication stream that approved it. See details on streams on [What is an RFC?](https://www.rfc-editor.org/series/rfc/).
    - **Tools Issue**: The document is waiting for a fix to an editing or publishing tool.
+   - **Manual Hold**: The RPC applies this hold manually to a document, e.g., for data migration issues.
   
 ## Labels
 
