@@ -92,12 +92,18 @@ const columns = [
     },
     sortingFn: 'alphanumeric',
   }),
+  columnHelper.accessor((actionHolder) => (actionHolder.completedIso ? 'Complete' : 'Pending'), {
+    id: 'actionStatus',
+    header: 'Action Status',
+    cell: (data) => data.getValue(),
+    sortingFn: 'alphanumeric',
+  }),
   columnHelper.accessor('completedIso', {
-    header: 'Approval Status',
+    header: 'Action Completed',
     cell: (data) => {
       const value = data.getValue()
       if (!value) {
-        return h('i', '(pending)')
+        return undefined
       }
       return renderIsoDateAsTooltipComponent(value)
     },
