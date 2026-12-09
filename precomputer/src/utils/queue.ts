@@ -120,6 +120,12 @@ export const getQueueCommon = async ({ api, params }: Props): Promise<QueueCommo
         groupBy(publicAssignments, (assignment) => assignment.role)
       )
 
+      // Purple sends only open reasons, so any reason means the document is blocked.
+      const blockingReasons: BlockingReason[] = (queueItemBlockingReasons ?? []).flatMap(
+        (blockingReason) =>
+          blockingReason.reason?.name ? [{ reason: { name: blockingReason.reason.name } }] : []
+      )
+
       return {
         name,
         rev,
@@ -139,39 +145,26 @@ export const getQueueCommon = async ({ api, params }: Props): Promise<QueueCommo
             isEditor: Boolean(isEditor)
           }
         }),
-        assignmentsByRoles: assignmentsByRole.map(([roleKey]): AssignmentsByRole => {
-          let blockingReasons: BlockingReason[] | undefined = undefined
+        assignmentsByRoles: [
+          ...(blockingReasons.length > 0 ? [{ role: 'blocked' as const, blockingReasons }] : []),
+          ...assignmentsByRole
+            .filter(([roleKey]) => roleKey !== 'blocked')
+            .map(([roleKey]): AssignmentsByRole => {
+              const { data: role, error } = AssignmentRoleSchema.safeParse(roleKey)
 
-          const { data: role, error } = AssignmentRoleSchema.safeParse(roleKey)
+              if (!role && error) {
+                const errorTitle = `Unknown role ${JSON.stringify(roleKey)} failed validation. Please add it to the schema and try again.`
+                console.error(errorTitle, error)
+                throw Error(errorTitle)
+              }
 
-          if (!role && error) {
-            const errorTitle = `Unknown role ${JSON.stringify(roleKey)} failed validation. Please add it to the schema and try again.`
-            console.error(errorTitle, error)
-            throw Error(errorTitle)
-          }
-
-          if (role === 'blocked' && queueItemBlockingReasons) {
-            blockingReasons =
-              queueItemBlockingReasons
-                ?.map((blockingReason) => {
-                  if (!blockingReason.reason?.name) {
-                    return
-                  }
-                  return {
-                    reason: {
-                      name: blockingReason.reason.name
-                    }
-                  }
-                })
-                .filter((blockingReason) => blockingReason !== undefined) ?? undefined
-          }
-
-          return {
-            role,
-            roleName: publicAssignments.find((assignment) => assignment.role === roleKey)?.roleName,
-            blockingReasons
-          }
-        }),
+              return {
+                role,
+                roleName: publicAssignments.find((assignment) => assignment.role === roleKey)
+                  ?.roleName
+              }
+            })
+        ],
         clusters: typeof clusterNumber === 'number' ? [clusterNumber] : undefined,
         enqueuedAtIso: enqueuedAt?.toISOString(),
         finalReviewStartedAtIso: finalReviewStartedAt?.toISOString(),
