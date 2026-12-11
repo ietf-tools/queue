@@ -8,7 +8,7 @@ Serialize a HistoricalClusterMember record as a membership change event
 Name | Type
 ------------ | -------------
 `time` | Date
-`by` | string
+`by` | [BaseDatatrackerPerson](BaseDatatrackerPerson.md)
 `type` | string
 `draftName` | string
 

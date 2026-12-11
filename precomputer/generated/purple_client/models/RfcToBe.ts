@@ -304,6 +304,12 @@ export interface RfcToBe {
     readonly blockingReasons?: Array<RfcToBeBlockingReason>;
     /**
      * 
+     * @type {boolean}
+     * @memberof RfcToBe
+     */
+    readonly isBlocked?: boolean;
+    /**
+     * 
      * @type {BaseDatatrackerPerson}
      * @memberof RfcToBe
      */
@@ -375,6 +381,7 @@ export function RfcToBeFromJSONTyped(json: any, ignoreDiscriminator: boolean): R
         'additionalEmails': json['additional_emails'] == null ? undefined : ((json['additional_emails'] as Array<any>).map(AdditionalEmailFromJSON)),
         'repository': json['repository'] == null ? undefined : json['repository'],
         'blockingReasons': json['blocking_reasons'] == null ? undefined : ((json['blocking_reasons'] as Array<any>).map(RfcToBeBlockingReasonFromJSON)),
+        'isBlocked': json['is_blocked'] == null ? undefined : json['is_blocked'],
         'streamManager': json['stream_manager'] == null ? undefined : BaseDatatrackerPersonFromJSON(json['stream_manager']),
         'isAprilFirstRfc': json['is_april_first_rfc'] == null ? undefined : json['is_april_first_rfc'],
         'rev': json['rev'] == null ? undefined : json['rev'],
@@ -385,7 +392,7 @@ export function RfcToBeToJSON(json: any): RfcToBe {
     return RfcToBeToJSONTyped(json, false);
 }
 
-export function RfcToBeToJSONTyped(value?: Omit<RfcToBe, 'id'|'name'|'draft'|'disposition'|'cluster'|'submitted_format'|'boilerplate'|'std_level'|'publication_std_level'|'stream'|'shepherd'|'iesg_contact'|'assignment_set'|'actionholder_set'|'pending_activities'|'published_at'|'pub_owner'|'subseries'|'iana_status'|'additional_emails'|'blocking_reasons'|'stream_manager'> | null, ignoreDiscriminator: boolean = false): any {
+export function RfcToBeToJSONTyped(value?: Omit<RfcToBe, 'id'|'name'|'draft'|'disposition'|'cluster'|'submitted_format'|'boilerplate'|'std_level'|'publication_std_level'|'stream'|'shepherd'|'iesg_contact'|'assignment_set'|'actionholder_set'|'pending_activities'|'published_at'|'pub_owner'|'subseries'|'iana_status'|'additional_emails'|'blocking_reasons'|'is_blocked'|'stream_manager'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -190,6 +190,12 @@ export interface QueueItem {
      * @memberof QueueItem
      */
     readonly blockingReasons?: Array<RfcToBeBlockingReason>;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof QueueItem
+     */
+    readonly isBlocked?: boolean;
 }
 
 /**
@@ -231,6 +237,7 @@ export function QueueItemFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         'finalApproval': json['final_approval'] == null ? undefined : ((json['final_approval'] as Array<any>).map(FinalApprovalFromJSON)),
         'ianaStatus': json['iana_status'] == null ? undefined : IanaStatusFromJSON(json['iana_status']),
         'blockingReasons': json['blocking_reasons'] == null ? undefined : ((json['blocking_reasons'] as Array<any>).map(RfcToBeBlockingReasonFromJSON)),
+        'isBlocked': json['is_blocked'] == null ? undefined : json['is_blocked'],
     };
 }
 
@@ -238,7 +245,7 @@ export function QueueItemToJSON(json: any): QueueItem {
     return QueueItemToJSONTyped(json, false);
 }
 
-export function QueueItemToJSONTyped(value?: Omit<QueueItem, 'id'|'name'|'labels'|'cluster'|'assignment_set'|'actionholder_set'|'pending_activities'|'pages'|'enqueued_at'|'final_review_started_at'|'final_approval'|'iana_status'|'blocking_reasons'> | null, ignoreDiscriminator: boolean = false): any {
+export function QueueItemToJSONTyped(value?: Omit<QueueItem, 'id'|'name'|'labels'|'cluster'|'assignment_set'|'actionholder_set'|'pending_activities'|'pages'|'enqueued_at'|'final_review_started_at'|'final_approval'|'iana_status'|'blocking_reasons'|'is_blocked'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -18,13 +18,15 @@
  * * `finalreview` - final review notification
  * * `publication` - publication announcement
  * * `enqueuing` - enqueuing notification
+ * * `intake` - intake form
  * @export
  */
 export const MsgtypeEnum = {
     Blank: 'blank',
     Finalreview: 'finalreview',
     Publication: 'publication',
-    Enqueuing: 'enqueuing'
+    Enqueuing: 'enqueuing',
+    Intake: 'intake'
 } as const;
 export type MsgtypeEnum = typeof MsgtypeEnum[keyof typeof MsgtypeEnum];
 
