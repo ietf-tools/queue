@@ -31,6 +31,12 @@ export interface MinimalRfcToBe {
      * @memberof MinimalRfcToBe
      */
     rfcNumber?: number | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof MinimalRfcToBe
+     */
+    readonly disposition?: string;
 }
 
 /**
@@ -52,6 +58,7 @@ export function MinimalRfcToBeFromJSONTyped(json: any, ignoreDiscriminator: bool
         
         'name': json['name'] == null ? undefined : json['name'],
         'rfcNumber': json['rfc_number'] == null ? undefined : json['rfc_number'],
+        'disposition': json['disposition'] == null ? undefined : json['disposition'],
     };
 }
 
@@ -59,7 +66,7 @@ export function MinimalRfcToBeToJSON(json: any): MinimalRfcToBe {
     return MinimalRfcToBeToJSONTyped(json, false);
 }
 
-export function MinimalRfcToBeToJSONTyped(value?: Omit<MinimalRfcToBe, 'name'> | null, ignoreDiscriminator: boolean = false): any {
+export function MinimalRfcToBeToJSONTyped(value?: Omit<MinimalRfcToBe, 'name'|'disposition'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -19,6 +19,8 @@ All URIs are relative to *http://localhost*
 | [**clustersCreate**](PurpleApi.md#clusterscreate) | **POST** /api/rpc/clusters/ |  |
 | [**clustersHistoryList**](PurpleApi.md#clustershistorylist) | **GET** /api/rpc/clusters/{number}/history/ |  |
 | [**clustersList**](PurpleApi.md#clusterslist) | **GET** /api/rpc/clusters/ |  |
+| [**clustersNoteRetrieve**](PurpleApi.md#clustersnoteretrieve) | **GET** /api/rpc/clusters/{number}/note/ |  |
+| [**clustersNoteUpdate**](PurpleApi.md#clustersnoteupdate) | **PUT** /api/rpc/clusters/{number}/note/ |  |
 | [**clustersPartialUpdate**](PurpleApi.md#clusterspartialupdate) | **PATCH** /api/rpc/clusters/{number}/ |  |
 | [**clustersRemoveDocument**](PurpleApi.md#clustersremovedocument) | **POST** /api/rpc/clusters/{number}/remove-document/ |  |
 | [**clustersReorderDocuments**](PurpleApi.md#clustersreorderdocuments) | **POST** /api/rpc/clusters/{number}/order/ |  |
@@ -55,11 +57,15 @@ All URIs are relative to *http://localhost*
 | [**documentsAuthorsRetrieve**](PurpleApi.md#documentsauthorsretrieve) | **GET** /api/rpc/documents/{draft_name}/authors/{id}/ |  |
 | [**documentsAuthorsUpdate**](PurpleApi.md#documentsauthorsupdate) | **PUT** /api/rpc/documents/{draft_name}/authors/{id}/ |  |
 | [**documentsCommentsCreate**](PurpleApi.md#documentscommentscreate) | **POST** /api/rpc/documents/{draft_name}/comments/ |  |
+| [**documentsCommentsDestroy**](PurpleApi.md#documentscommentsdestroy) | **DELETE** /api/rpc/documents/{draft_name}/comments/{id}/ |  |
 | [**documentsCommentsList**](PurpleApi.md#documentscommentslist) | **GET** /api/rpc/documents/{draft_name}/comments/ |  |
 | [**documentsCommentsPartialUpdate**](PurpleApi.md#documentscommentspartialupdate) | **PATCH** /api/rpc/documents/{draft_name}/comments/{id}/ |  |
 | [**documentsCommentsUpdate**](PurpleApi.md#documentscommentsupdate) | **PUT** /api/rpc/documents/{draft_name}/comments/{id}/ |  |
 | [**documentsCreate**](PurpleApi.md#documentscreate) | **POST** /api/rpc/documents/ |  |
+| [**documentsCreateRepo**](PurpleApi.md#documentscreaterepo) | **POST** /api/rpc/documents/{draft__name}/create_repo/ |  |
 | [**documentsDestroy**](PurpleApi.md#documentsdestroy) | **DELETE** /api/rpc/documents/{draft__name}/ |  |
+| [**documentsEditorialNoteRetrieve**](PurpleApi.md#documentseditorialnoteretrieve) | **GET** /api/rpc/documents/{draft_name}/editorial_note/ |  |
+| [**documentsEditorialNoteUpdate**](PurpleApi.md#documentseditorialnoteupdate) | **PUT** /api/rpc/documents/{draft_name}/editorial_note/ |  |
 | [**documentsEnqueue**](PurpleApi.md#documentsenqueue) | **POST** /api/rpc/documents/{draft__name}/enqueue/ |  |
 | [**documentsFinalApprovalsCreate**](PurpleApi.md#documentsfinalapprovalscreate) | **POST** /api/rpc/documents/{draft_name}/final_approvals/ |  |
 | [**documentsFinalApprovalsDestroy**](PurpleApi.md#documentsfinalapprovalsdestroy) | **DELETE** /api/rpc/documents/{draft_name}/final_approvals/{id}/ |  |
@@ -105,12 +111,18 @@ All URIs are relative to *http://localhost*
 | [**metadataValidationResultsCreate**](PurpleApi.md#metadatavalidationresultscreate) | **POST** /api/rpc/documents/{draft_name}/metadata_validation_results/ |  |
 | [**metadataValidationResultsDelete**](PurpleApi.md#metadatavalidationresultsdelete) | **DELETE** /api/rpc/documents/{draft_name}/metadata_validation_results/{head_sha}/ |  |
 | [**metadataValidationResultsSync**](PurpleApi.md#metadatavalidationresultssync) | **POST** /api/rpc/documents/{draft_name}/metadata_validation_results/sync/ |  |
+| [**notificationsList**](PurpleApi.md#notificationslist) | **GET** /api/rpc/notifications/ |  |
+| [**notificationsMarkRead**](PurpleApi.md#notificationsmarkread) | **POST** /api/rpc/notifications/mark_read/ |  |
+| [**notificationsUnreadCount**](PurpleApi.md#notificationsunreadcount) | **GET** /api/rpc/notifications/unread_count/ |  |
 | [**profile**](PurpleApi.md#profile) | **GET** /api/rpc/profile/ |  |
 | [**profileRetrieveDemoOnly**](PurpleApi.md#profileretrievedemoonly) | **GET** /api/rpc/profile/{rpc_person_id} |  |
 | [**queueCounts**](PurpleApi.md#queuecounts) | **GET** /api/rpc/queue/counts/ |  |
 | [**queueList**](PurpleApi.md#queuelist) | **GET** /api/rpc/queue/ |  |
+| [**rpcPersonAssignmentsCompletedList**](PurpleApi.md#rpcpersonassignmentscompletedlist) | **GET** /api/rpc/rpc_person/{person_id}/assignments/completed/ |  |
 | [**rpcPersonAssignmentsList**](PurpleApi.md#rpcpersonassignmentslist) | **GET** /api/rpc/rpc_person/{person_id}/assignments/ |  |
+| [**rpcPersonCreate**](PurpleApi.md#rpcpersoncreate) | **POST** /api/rpc/rpc_person/ |  |
 | [**rpcPersonList**](PurpleApi.md#rpcpersonlist) | **GET** /api/rpc/rpc_person/ |  |
+| [**rpcPersonPartialUpdate**](PurpleApi.md#rpcpersonpartialupdate) | **PATCH** /api/rpc/rpc_person/{id}/ |  |
 | [**rpcPersonRetrieve**](PurpleApi.md#rpcpersonretrieve) | **GET** /api/rpc/rpc_person/{id}/ |  |
 | [**rpcRolesList**](PurpleApi.md#rpcroleslist) | **GET** /api/rpc/rpc_roles/ |  |
 | [**rpcRolesRetrieve**](PurpleApi.md#rpcrolesretrieve) | **GET** /api/rpc/rpc_roles/{slug}/ |  |
@@ -168,6 +180,8 @@ async function example() {
   const config = new Configuration({ 
     // To configure API key authorization: cookieAuth
     apiKey: "YOUR API KEY",
+    // To configure API key authorization: apiKeyAuth
+    apiKey: "YOUR API KEY",
   });
   const api = new PurpleApi(config);
 
@@ -193,7 +207,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[cookieAuth](../README.md#cookieAuth)
+[cookieAuth](../README.md#cookieAuth), [apiKeyAuth](../README.md#apiKeyAuth)
 
 ### HTTP request headers
 
@@ -229,6 +243,8 @@ async function example() {
   const config = new Configuration({ 
     // To configure API key authorization: cookieAuth
     apiKey: "YOUR API KEY",
+    // To configure API key authorization: apiKeyAuth
+    apiKey: "YOUR API KEY",
   });
   const api = new PurpleApi(config);
 
@@ -262,7 +278,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[cookieAuth](../README.md#cookieAuth)
+[cookieAuth](../README.md#cookieAuth), [apiKeyAuth](../README.md#apiKeyAuth)
 
 ### HTTP request headers
 
@@ -300,6 +316,8 @@ async function example() {
   const config = new Configuration({ 
     // To configure API key authorization: cookieAuth
     apiKey: "YOUR API KEY",
+    // To configure API key authorization: apiKeyAuth
+    apiKey: "YOUR API KEY",
   });
   const api = new PurpleApi(config);
 
@@ -308,7 +326,7 @@ async function example() {
     disposition: disposition_example,
     // boolean | Filter by pending final approval status, true returns drafts with at least one pending final approval, false returns drafts where all final approvals are approved. (optional)
     pendingFinalApproval: true,
-    // boolean | Filter by pending final review status. First filter by existing final_review_editor assignment. Additional filters: True returns drafts with at least one pending author approval (FinalApproval) or at least one uncompleted action holder. False returns drafts where at least one author approval exists, all author approvals are done, and no action holders are uncompleted. (optional)
+    // boolean | Filter by final review status. False returns drafts whose final review is done: published, or with a final_review_editor assignment that is not withdrawn, at least one author approval, all approvals approved, and no uncompleted action holder. True returns drafts with such an assignment whose final review is not done. (optional)
     pendingFinalReview: true,
   } satisfies ApiPubqQueueListRequest;
 
@@ -331,7 +349,7 @@ example().catch(console.error);
 |------------- | ------------- | ------------- | -------------|
 | **disposition** | `created`, `in_progress`, `published`, `withdrawn` | Filter queue items by disposition slug. | [Optional] [Defaults to `undefined`] [Enum: created, in_progress, published, withdrawn] |
 | **pendingFinalApproval** | `boolean` | Filter by pending final approval status, true returns drafts with at least one pending final approval, false returns drafts where all final approvals are approved. | [Optional] [Defaults to `undefined`] |
-| **pendingFinalReview** | `boolean` | Filter by pending final review status. First filter by existing final_review_editor assignment. Additional filters: True returns drafts with at least one pending author approval (FinalApproval) or at least one uncompleted action holder. False returns drafts where at least one author approval exists, all author approvals are done, and no action holders are uncompleted. | [Optional] [Defaults to `undefined`] |
+| **pendingFinalReview** | `boolean` | Filter by final review status. False returns drafts whose final review is done: published, or with a final_review_editor assignment that is not withdrawn, at least one author approval, all approvals approved, and no uncompleted action holder. True returns drafts with such an assignment whose final review is not done. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -339,7 +357,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[cookieAuth](../README.md#cookieAuth)
+[cookieAuth](../README.md#cookieAuth), [apiKeyAuth](../README.md#apiKeyAuth)
 
 ### HTTP request headers
 
@@ -1149,7 +1167,7 @@ async function example() {
   const api = new PurpleApi(config);
 
   const body = {
-    // boolean | Filter by active status. A cluster is considered active if more than one of its documents is not in terminal state (published/withdrawn). (optional)
+    // boolean | Filter by active status. A cluster is considered active if more than one of its documents is not in terminal state (published/withdrawn), or if the one left still has a reference not yet received, directly or further down the chain. (optional)
     isActive: true,
     // string | Which field to use when ordering the results. (optional)
     ordering: ordering_example,
@@ -1172,7 +1190,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **isActive** | `boolean` | Filter by active status. A cluster is considered active if more than one of its documents is not in terminal state (published/withdrawn). | [Optional] [Defaults to `undefined`] |
+| **isActive** | `boolean` | Filter by active status. A cluster is considered active if more than one of its documents is not in terminal state (published/withdrawn), or if the one left still has a reference not yet received, directly or further down the chain. | [Optional] [Defaults to `undefined`] |
 | **ordering** | `string` | Which field to use when ordering the results. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
@@ -1186,6 +1204,151 @@ example().catch(console.error);
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## clustersNoteRetrieve
+
+> ClusterNote clustersNoteRetrieve(number)
+
+
+
+Read or replace the note for a Cluster.  A cluster has at most one note. GET returns an empty, unsaved note until one has been saved. PUT creates the note or replaces it.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  PurpleApi,
+} from '';
+import type { ClustersNoteRetrieveRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+  });
+  const api = new PurpleApi(config);
+
+  const body = {
+    // number
+    number: 56,
+  } satisfies ClustersNoteRetrieveRequest;
+
+  try {
+    const data = await api.clustersNoteRetrieve(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **number** | `number` |  | [Defaults to `undefined`] |
+
+### Return type
+
+[**ClusterNote**](ClusterNote.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## clustersNoteUpdate
+
+> ClusterNote clustersNoteUpdate(number, clusterNoteRequest)
+
+
+
+Read or replace the note for a Cluster.  A cluster has at most one note. GET returns an empty, unsaved note until one has been saved. PUT creates the note or replaces it.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  PurpleApi,
+} from '';
+import type { ClustersNoteUpdateRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+  });
+  const api = new PurpleApi(config);
+
+  const body = {
+    // number
+    number: 56,
+    // ClusterNoteRequest
+    clusterNoteRequest: ...,
+  } satisfies ClustersNoteUpdateRequest;
+
+  try {
+    const data = await api.clustersNoteUpdate(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **number** | `number` |  | [Defaults to `undefined`] |
+| **clusterNoteRequest** | [ClusterNoteRequest](ClusterNoteRequest.md) |  | |
+
+### Return type
+
+[**ClusterNote**](ClusterNote.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 
@@ -3811,6 +3974,80 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## documentsCommentsDestroy
+
+> documentsCommentsDestroy(draftName, id)
+
+
+
+ViewSet for comments on an RfcToBe or datatracker Document
+
+### Example
+
+```ts
+import {
+  Configuration,
+  PurpleApi,
+} from '';
+import type { DocumentsCommentsDestroyRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+  });
+  const api = new PurpleApi(config);
+
+  const body = {
+    // string
+    draftName: draftName_example,
+    // number | A unique integer value identifying this rpc document comment.
+    id: 56,
+  } satisfies DocumentsCommentsDestroyRequest;
+
+  try {
+    const data = await api.documentsCommentsDestroy(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **draftName** | `string` |  | [Defaults to `undefined`] |
+| **id** | `number` | A unique integer value identifying this rpc document comment. | [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No response body |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## documentsCommentsList
 
 > PaginatedDocumentCommentList documentsCommentsList(draftName, limit, offset)
@@ -4111,6 +4348,77 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## documentsCreateRepo
+
+> documentsCreateRepo(draftName)
+
+
+
+Retry creating the document\&#39;s repository in the background. Only a failure is reported, as a notification to the caller.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  PurpleApi,
+} from '';
+import type { DocumentsCreateRepoRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+  });
+  const api = new PurpleApi(config);
+
+  const body = {
+    // string
+    draftName: draftName_example,
+  } satisfies DocumentsCreateRepoRequest;
+
+  try {
+    const data = await api.documentsCreateRepo(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **draftName** | `string` |  | [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | No response body |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## documentsDestroy
 
 > documentsDestroy(draftName)
@@ -4176,6 +4484,151 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | No response body |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## documentsEditorialNoteRetrieve
+
+> EditorialNote documentsEditorialNoteRetrieve(draftName)
+
+
+
+Read or replace the editorial notes for an RfcToBe  A document has at most one note. GET answers with an empty, unsaved note until something has been saved, so the client never has to create it explicitly.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  PurpleApi,
+} from '';
+import type { DocumentsEditorialNoteRetrieveRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+  });
+  const api = new PurpleApi(config);
+
+  const body = {
+    // string
+    draftName: draftName_example,
+  } satisfies DocumentsEditorialNoteRetrieveRequest;
+
+  try {
+    const data = await api.documentsEditorialNoteRetrieve(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **draftName** | `string` |  | [Defaults to `undefined`] |
+
+### Return type
+
+[**EditorialNote**](EditorialNote.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## documentsEditorialNoteUpdate
+
+> EditorialNote documentsEditorialNoteUpdate(draftName, editorialNoteRequest)
+
+
+
+Read or replace the editorial notes for an RfcToBe  A document has at most one note. GET answers with an empty, unsaved note until something has been saved, so the client never has to create it explicitly.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  PurpleApi,
+} from '';
+import type { DocumentsEditorialNoteUpdateRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+  });
+  const api = new PurpleApi(config);
+
+  const body = {
+    // string
+    draftName: draftName_example,
+    // EditorialNoteRequest
+    editorialNoteRequest: ...,
+  } satisfies DocumentsEditorialNoteUpdateRequest;
+
+  try {
+    const data = await api.documentsEditorialNoteUpdate(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **draftName** | `string` |  | [Defaults to `undefined`] |
+| **editorialNoteRequest** | [EditorialNoteRequest](EditorialNoteRequest.md) |  | |
+
+### Return type
+
+[**EditorialNote**](EditorialNote.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -4247,6 +4700,7 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** |  |  -  |
+| **403** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -7421,6 +7875,206 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## notificationsList
+
+> PaginatedNotificationList notificationsList(limit, offset)
+
+
+
+In-app notifications: broadcasts everyone sees, plus any addressed to the viewer.  Read state and the unread count are tracked per RpcPerson
+
+### Example
+
+```ts
+import {
+  Configuration,
+  PurpleApi,
+} from '';
+import type { NotificationsListRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+  });
+  const api = new PurpleApi(config);
+
+  const body = {
+    // number | Number of results to return per page. (optional)
+    limit: 56,
+    // number | The initial index from which to return the results. (optional)
+    offset: 56,
+  } satisfies NotificationsListRequest;
+
+  try {
+    const data = await api.notificationsList(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **limit** | `number` | Number of results to return per page. | [Optional] [Defaults to `undefined`] |
+| **offset** | `number` | The initial index from which to return the results. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**PaginatedNotificationList**](PaginatedNotificationList.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## notificationsMarkRead
+
+> notificationsMarkRead()
+
+
+
+In-app notifications: broadcasts everyone sees, plus any addressed to the viewer.  Read state and the unread count are tracked per RpcPerson
+
+### Example
+
+```ts
+import {
+  Configuration,
+  PurpleApi,
+} from '';
+import type { NotificationsMarkReadRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+  });
+  const api = new PurpleApi(config);
+
+  try {
+    const data = await api.notificationsMarkRead();
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | No response body |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## notificationsUnreadCount
+
+> NotificationUnreadCount notificationsUnreadCount()
+
+
+
+In-app notifications: broadcasts everyone sees, plus any addressed to the viewer.  Read state and the unread count are tracked per RpcPerson
+
+### Example
+
+```ts
+import {
+  Configuration,
+  PurpleApi,
+} from '';
+import type { NotificationsUnreadCountRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+  });
+  const api = new PurpleApi(config);
+
+  try {
+    const data = await api.notificationsUnreadCount();
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**NotificationUnreadCount**](NotificationUnreadCount.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## profile
 
 > Profile profile()
@@ -7646,7 +8300,7 @@ async function example() {
     disposition: disposition_example,
     // boolean | Filter by pending final approval status, true returns drafts with at least one pending final approval, false returns drafts where all final approvals are approved. (optional)
     pendingFinalApproval: true,
-    // boolean | Filter by pending final review status. First filter by existing final_review_editor assignment. Additional filters: True returns drafts with at least one pending author approval (FinalApproval) or at least one uncompleted action holder. False returns drafts where at least one author approval exists, all author approvals are done, and no action holders are uncompleted. (optional)
+    // boolean | Filter by final review status. False returns drafts whose final review is done: published, or with a final_review_editor assignment that is not withdrawn, at least one author approval, all approvals approved, and no uncompleted action holder. True returns drafts with such an assignment whose final review is not done. (optional)
     pendingFinalReview: true,
   } satisfies QueueListRequest;
 
@@ -7669,11 +8323,82 @@ example().catch(console.error);
 |------------- | ------------- | ------------- | -------------|
 | **disposition** | `created`, `in_progress`, `published`, `withdrawn` | Filter queue items by disposition slug. | [Optional] [Defaults to `undefined`] [Enum: created, in_progress, published, withdrawn] |
 | **pendingFinalApproval** | `boolean` | Filter by pending final approval status, true returns drafts with at least one pending final approval, false returns drafts where all final approvals are approved. | [Optional] [Defaults to `undefined`] |
-| **pendingFinalReview** | `boolean` | Filter by pending final review status. First filter by existing final_review_editor assignment. Additional filters: True returns drafts with at least one pending author approval (FinalApproval) or at least one uncompleted action holder. False returns drafts where at least one author approval exists, all author approvals are done, and no action holders are uncompleted. | [Optional] [Defaults to `undefined`] |
+| **pendingFinalReview** | `boolean` | Filter by final review status. False returns drafts whose final review is done: published, or with a final_review_editor assignment that is not withdrawn, at least one author approval, all approvals approved, and no uncompleted action holder. True returns drafts with such an assignment whose final review is not done. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
 [**Array&lt;QueueItem&gt;**](QueueItem.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## rpcPersonAssignmentsCompletedList
+
+> Array&lt;CompletedAssignment&gt; rpcPersonAssignmentsCompletedList(personId)
+
+
+
+Completed assignments for the person, newest first.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  PurpleApi,
+} from '';
+import type { RpcPersonAssignmentsCompletedListRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+  });
+  const api = new PurpleApi(config);
+
+  const body = {
+    // number
+    personId: 56,
+  } satisfies RpcPersonAssignmentsCompletedListRequest;
+
+  try {
+    const data = await api.rpcPersonAssignmentsCompletedList(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **personId** | `number` |  | [Defaults to `undefined`] |
+
+### Return type
+
+[**Array&lt;CompletedAssignment&gt;**](CompletedAssignment.md)
 
 ### Authorization
 
@@ -7764,6 +8489,75 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## rpcPersonCreate
+
+> CreateRpcPerson rpcPersonCreate(createRpcPersonRequest)
+
+
+
+### Example
+
+```ts
+import {
+  Configuration,
+  PurpleApi,
+} from '';
+import type { RpcPersonCreateRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+  });
+  const api = new PurpleApi(config);
+
+  const body = {
+    // CreateRpcPersonRequest
+    createRpcPersonRequest: ...,
+  } satisfies RpcPersonCreateRequest;
+
+  try {
+    const data = await api.rpcPersonCreate(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **createRpcPersonRequest** | [CreateRpcPersonRequest](CreateRpcPersonRequest.md) |  | |
+
+### Return type
+
+[**CreateRpcPerson**](CreateRpcPerson.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## rpcPersonList
 
 > Array&lt;RpcPerson&gt; rpcPersonList(isActive)
@@ -7822,6 +8616,78 @@ example().catch(console.error);
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## rpcPersonPartialUpdate
+
+> RpcPerson rpcPersonPartialUpdate(id, patchedRpcPersonRequest)
+
+
+
+### Example
+
+```ts
+import {
+  Configuration,
+  PurpleApi,
+} from '';
+import type { RpcPersonPartialUpdateRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+  });
+  const api = new PurpleApi(config);
+
+  const body = {
+    // number | A unique integer value identifying this rpc person.
+    id: 56,
+    // PatchedRpcPersonRequest (optional)
+    patchedRpcPersonRequest: ...,
+  } satisfies RpcPersonPartialUpdateRequest;
+
+  try {
+    const data = await api.rpcPersonPartialUpdate(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `number` | A unique integer value identifying this rpc person. | [Defaults to `undefined`] |
+| **patchedRpcPersonRequest** | [PatchedRpcPersonRequest](PatchedRpcPersonRequest.md) |  | [Optional] |
+
+### Return type
+
+[**RpcPerson**](RpcPerson.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 

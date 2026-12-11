@@ -17,16 +17,12 @@
  * * `no_actions` - This document has no IANA actions
  * * `not_completed` - IANA has not completed actions in draft
  * * `completed` - IANA has completed actions in draft
- * * `changes_required` - Changes to registries are required due to RFC edits
- * * `reconciled` - IANA has reconciled changes between draft and RFC
  * @export
  */
 export const IanaStatusSlugEnum = {
     NoActions: 'no_actions',
     NotCompleted: 'not_completed',
-    Completed: 'completed',
-    ChangesRequired: 'changes_required',
-    Reconciled: 'reconciled'
+    Completed: 'completed'
 } as const;
 export type IanaStatusSlugEnum = typeof IanaStatusSlugEnum[keyof typeof IanaStatusSlugEnum];
 

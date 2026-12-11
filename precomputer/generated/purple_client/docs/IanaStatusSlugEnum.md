@@ -1,7 +1,7 @@
 
 # IanaStatusSlugEnum
 
-* `no_actions` - This document has no IANA actions * `not_completed` - IANA has not completed actions in draft * `completed` - IANA has completed actions in draft * `changes_required` - Changes to registries are required due to RFC edits * `reconciled` - IANA has reconciled changes between draft and RFC
+* `no_actions` - This document has no IANA actions * `not_completed` - IANA has not completed actions in draft * `completed` - IANA has completed actions in draft
 
 ## Properties
 

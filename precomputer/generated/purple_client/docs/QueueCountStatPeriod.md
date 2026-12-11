@@ -23,6 +23,11 @@ Name | Type
 `docsEnteredMissingRef` | number
 `avgPctBlocked` | number
 `avgPctBlockedAll` | number
+`avgWeeksToFinalReview` | number
+`avgWeeksInQueue` | number
+`docsInQueueEnd` | number
+`docsInCluster` | number
+`labelCounts` | [Array&lt;LabelCount&gt;](LabelCount.md)
 `legacyIncluded` | boolean
 
 ## Example
@@ -48,6 +53,11 @@ const example = {
   "docsEnteredMissingRef": null,
   "avgPctBlocked": null,
   "avgPctBlockedAll": null,
+  "avgWeeksToFinalReview": null,
+  "avgWeeksInQueue": null,
+  "docsInQueueEnd": null,
+  "docsInCluster": null,
+  "labelCounts": null,
   "legacyIncluded": null,
 } satisfies QueueCountStatPeriod
 

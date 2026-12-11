@@ -11,6 +11,7 @@ Name | Type
 `rfcToBe` | [MinimalRfcToBe](MinimalRfcToBe.md)
 `requested` | Date
 `approver` | [BaseDatatrackerPerson](BaseDatatrackerPerson.md)
+`approverIsEditor` | boolean
 `approved` | Date
 `overridingApprover` | [BaseDatatrackerPerson](BaseDatatrackerPerson.md)
 `comment` | string
@@ -26,6 +27,7 @@ const example = {
   "rfcToBe": null,
   "requested": null,
   "approver": null,
+  "approverIsEditor": null,
   "approved": null,
   "overridingApprover": null,
   "comment": null,

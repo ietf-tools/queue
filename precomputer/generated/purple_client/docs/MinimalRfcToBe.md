@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `name` | string
 `rfcNumber` | number
+`disposition` | string
 
 ## Example
 
@@ -18,6 +19,7 @@ import type { MinimalRfcToBe } from ''
 const example = {
   "name": null,
   "rfcNumber": null,
+  "disposition": null,
 } satisfies MinimalRfcToBe
 
 console.log(example)

@@ -36,7 +36,13 @@ export interface CreateRpcRelatedDocumentRequest {
      * @type {string}
      * @memberof CreateRpcRelatedDocumentRequest
      */
-    targetDraftName: string;
+    targetDraftName?: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof CreateRpcRelatedDocumentRequest
+     */
+    targetRfcNumber?: number;
 }
 
 /**
@@ -45,7 +51,6 @@ export interface CreateRpcRelatedDocumentRequest {
 export function instanceOfCreateRpcRelatedDocumentRequest(value: object): value is CreateRpcRelatedDocumentRequest {
     if (!('relationship' in value) || value['relationship'] === undefined) return false;
     if (!('source' in value) || value['source'] === undefined) return false;
-    if (!('targetDraftName' in value) || value['targetDraftName'] === undefined) return false;
     return true;
 }
 
@@ -61,7 +66,8 @@ export function CreateRpcRelatedDocumentRequestFromJSONTyped(json: any, ignoreDi
         
         'relationship': json['relationship'],
         'source': json['source'],
-        'targetDraftName': json['target_draft_name'],
+        'targetDraftName': json['target_draft_name'] == null ? undefined : json['target_draft_name'],
+        'targetRfcNumber': json['target_rfc_number'] == null ? undefined : json['target_rfc_number'],
     };
 }
 
@@ -79,6 +85,7 @@ export function CreateRpcRelatedDocumentRequestToJSONTyped(value?: CreateRpcRela
         'relationship': value['relationship'],
         'source': value['source'],
         'target_draft_name': value['targetDraftName'],
+        'target_rfc_number': value['targetRfcNumber'],
     };
 }
 
