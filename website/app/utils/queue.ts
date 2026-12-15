@@ -1,8 +1,7 @@
 import { DateTime } from 'luxon'
-import type { VNode } from 'vue'
 import { finalReviewPathBuilder } from './url'
 import { type LabelCommon, type QueueCommonItem, type ThemeColorCommon } from './validators'
-import { Anchor, BaseBadge, TimeStamp } from '#components'
+import { Anchor, BaseBadge, Icon, TimeStamp } from '#components'
 
 export const calculateEnqueuedAtData = (enqueuedAtJSDate: Date) => {
   const enqueuedAt = DateTime.fromJSDate(enqueuedAtJSDate)
@@ -81,11 +80,13 @@ export const renderAssignmentsByRoles = ({
       ? rfcFinalReviewPathBuilder(linkFinalReviewsBy.rfcNumber)
       : finalReviewPathBuilder(linkFinalReviewsBy.draftName)
 
-  const finalReviewLink = (badge: VNode) =>
-    h(Anchor, { href: finalReviewHref }, () => [
-      badge,
-      h('span', { class: 'underline text-xs ml-1' }, 'more details')
-    ])
+  const finalReviewLink = () =>
+    h(Anchor, { href: finalReviewHref, title: 'Final Review details' }, () =>
+      h(BaseBadge, { color: getRoleColor('final_review_editor') }, () => [
+        'In Final Review',
+        h(Icon, { name: 'heroicons:chevron-right', class: 'h-3 w-3 ml-0.5' })
+      ])
+    )
 
   // https://github.com/ietf-tools/queue/issues/29#issuecomment-4144104259
   const isIANAHold =
@@ -94,7 +95,10 @@ export const renderAssignmentsByRoles = ({
 
   const humanFriendlyRole = (assignmentByRole: AssignmentByRole): string => {
     if (assignmentByRole.role === 'blocked') {
-      return 'blocked'
+      const reasons = (assignmentByRole.blockingReasons ?? [])
+        .map((blockingReason) => blockingReason.reason.name)
+        .join(', ')
+      return reasons ? `blocked: ${reasons}` : 'blocked'
     }
     if (assignmentByRole.role === 'final_review_editor') {
       return 'In Final Review'
@@ -109,13 +113,7 @@ export const renderAssignmentsByRoles = ({
   return h('ul', { class: 'inline-flex flex-wrap items-center gap-1' }, [
     isIANAHold ? 'IANA hold' : undefined,
     isBlockedInFinalReview && hideLinkDetails !== true
-      ? h(
-          'li',
-          { class: 'inline-flex flex-wrap items-center gap-1' },
-          finalReviewLink(
-            h(BaseBadge, { color: getRoleColor('final_review_editor') }, () => 'In Final Review')
-          )
-        )
+      ? h('li', { class: 'inline-flex flex-wrap items-center gap-1' }, finalReviewLink())
       : undefined,
     !isBlocked && pendingActivities
       ? pendingActivities
@@ -157,17 +155,8 @@ export const renderAssignmentsByRoles = ({
 
       return h('li', { class: 'inline-flex flex-wrap items-center gap-1' }, [
         hideLinkDetails !== true && assignmentByRole.role === 'final_review_editor'
-          ? finalReviewLink(badge)
-          : badge,
-        assignmentByRole.blockingReasons
-          ? h(
-              'span',
-              { class: 'text-xs text-gray-500 dark:text-neutral-400' },
-              assignmentByRole.blockingReasons
-                .map((blockingReason) => blockingReason.reason.name)
-                .join(', ')
-            )
-          : null
+          ? finalReviewLink()
+          : badge
       ])
     })
   ])
