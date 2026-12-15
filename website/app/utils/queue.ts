@@ -99,7 +99,8 @@ export const renderAssignmentsByRoles = ({
     if (assignmentByRole.role === 'final_review_editor') {
       return 'In Final Review'
     }
-    return `In Progress (${assignmentByRole.roleName ?? assignmentByRole.role.replace(/_/g, ' ')})`
+    const roleName = assignmentByRole.roleName ?? assignmentByRole.role.replace(/_/g, ' ')
+    return isBlocked ? `Assigned (${roleName})` : `In Progress (${roleName})`
   }
 
   const slugToHumanReadable = (slug: string): string => {
