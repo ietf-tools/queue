@@ -10,6 +10,7 @@ paths:
       tags:
         - purple
       security:
+        - apiKeyAuth: []
         - cookieAuth: []
       responses:
         "200":
@@ -34,6 +35,7 @@ paths:
       tags:
         - purple
       security:
+        - apiKeyAuth: []
         - cookieAuth: []
       responses:
         "200":
@@ -68,15 +70,15 @@ paths:
           name: pending_final_review
           schema:
             type: boolean
-          description: "Filter by pending final review status. First filter by existing
-            final_review_editor assignment. Additional filters: True returns drafts
-            with at least one pending author approval (FinalApproval) or at least one
-            uncompleted action holder. False returns drafts where at least one author
-            approval exists, all author approvals are done, and no action holders are
-            uncompleted."
+          description: "Filter by final review status. False returns drafts whose final
+            review is done: published, or with a final_review_editor assignment that
+            is not withdrawn, at least one author approval, all approvals approved,
+            and no uncompleted action holder. True returns drafts with such an assignment
+            whose final review is not done."
       tags:
         - purple
       security:
+        - apiKeyAuth: []
         - cookieAuth: []
       responses:
         "200":
@@ -263,7 +265,9 @@ paths:
           schema:
             type: boolean
           description: Filter by active status. A cluster is considered active if more
-            than one of its documents is not in terminal state (published/withdrawn).
+            than one of its documents is not in terminal state (published/withdrawn),
+            or if the one left still has a reference not yet received, directly or further
+            down the chain.
         - name: ordering
           required: false
           in: query
@@ -445,6 +449,61 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaginatedClusterMemberHistoryList"
+          description: ""
+  /api/rpc/clusters/{number}/note/:
+    get:
+      operationId: clusters_note_retrieve
+      description: |-
+        Read or replace the note for a Cluster.
+
+        A cluster has at most one note. GET returns an empty, unsaved note until one
+        has been saved. PUT creates the note or replaces it.
+      parameters:
+        - in: path
+          name: number
+          schema:
+            type: integer
+          required: true
+      tags:
+        - purple
+      security:
+        - cookieAuth: []
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClusterNote"
+          description: ""
+    put:
+      operationId: clusters_note_update
+      description: |-
+        Read or replace the note for a Cluster.
+
+        A cluster has at most one note. GET returns an empty, unsaved note until one
+        has been saved. PUT creates the note or replaces it.
+      parameters:
+        - in: path
+          name: number
+          schema:
+            type: integer
+          required: true
+      tags:
+        - purple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClusterNoteRequest"
+        required: true
+      security:
+        - cookieAuth: []
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClusterNote"
           description: ""
   /api/rpc/clusters/{number}/order/:
     post:
@@ -720,6 +779,26 @@ paths:
       responses:
         "204":
           description: No response body
+  /api/rpc/documents/{draft__name}/create_repo/:
+    post:
+      operationId: documents_create_repo
+      description: |-
+        Retry creating the document's repository in the background. Only a
+        failure is reported, as a notification to the caller.
+      parameters:
+        - in: path
+          name: draft__name
+          schema:
+            type: string
+            description: Name of draft
+          required: true
+      tags:
+        - purple
+      security:
+        - cookieAuth: []
+      responses:
+        "202":
+          description: No response body
   /api/rpc/documents/{draft__name}/enqueue/:
     post:
       operationId: documents_enqueue
@@ -743,6 +822,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/RfcToBe"
+          description: ""
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnqueuePermissionDenied"
           description: ""
   /api/rpc/documents/{draft__name}/history/:
     get:
@@ -1723,6 +1808,83 @@ paths:
               schema:
                 $ref: "#/components/schemas/DocumentComment"
           description: ""
+    delete:
+      operationId: documents_comments_destroy
+      description: ViewSet for comments on an RfcToBe or datatracker Document
+      parameters:
+        - in: path
+          name: draft_name
+          schema:
+            type: string
+          required: true
+        - in: path
+          name: id
+          schema:
+            type: integer
+          description: A unique integer value identifying this rpc document comment.
+          required: true
+      tags:
+        - purple
+      security:
+        - cookieAuth: []
+      responses:
+        "204":
+          description: No response body
+  /api/rpc/documents/{draft_name}/editorial_note/:
+    get:
+      operationId: documents_editorial_note_retrieve
+      description: |-
+        Read or replace the editorial notes for an RfcToBe
+
+        A document has at most one note. GET answers with an empty, unsaved note until
+        something has been saved, so the client never has to create it explicitly.
+      parameters:
+        - in: path
+          name: draft_name
+          schema:
+            type: string
+          required: true
+      tags:
+        - purple
+      security:
+        - cookieAuth: []
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EditorialNote"
+          description: ""
+    put:
+      operationId: documents_editorial_note_update
+      description: |-
+        Read or replace the editorial notes for an RfcToBe
+
+        A document has at most one note. GET answers with an empty, unsaved note until
+        something has been saved, so the client never has to create it explicitly.
+      parameters:
+        - in: path
+          name: draft_name
+          schema:
+            type: string
+          required: true
+      tags:
+        - purple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EditorialNoteRequest"
+        required: true
+      security:
+        - cookieAuth: []
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EditorialNote"
+          description: ""
   /api/rpc/documents/{draft_name}/final_approvals/:
     get:
       operationId: documents_final_approvals_list
@@ -2638,6 +2800,69 @@ paths:
                 items:
                   $ref: "#/components/schemas/MailTemplate"
           description: ""
+  /api/rpc/notifications/:
+    get:
+      operationId: notifications_list
+      description: |-
+        In-app notifications: broadcasts everyone sees, plus any addressed to the viewer.
+
+        Read state and the unread count are tracked per RpcPerson
+      parameters:
+        - name: limit
+          required: false
+          in: query
+          description: Number of results to return per page.
+          schema:
+            type: integer
+        - name: offset
+          required: false
+          in: query
+          description: The initial index from which to return the results.
+          schema:
+            type: integer
+      tags:
+        - purple
+      security:
+        - cookieAuth: []
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedNotificationList"
+          description: ""
+  /api/rpc/notifications/mark_read/:
+    post:
+      operationId: notifications_mark_read
+      description: |-
+        In-app notifications: broadcasts everyone sees, plus any addressed to the viewer.
+
+        Read state and the unread count are tracked per RpcPerson
+      tags:
+        - purple
+      security:
+        - cookieAuth: []
+      responses:
+        "204":
+          description: No response body
+  /api/rpc/notifications/unread_count/:
+    get:
+      operationId: notifications_unread_count
+      description: |-
+        In-app notifications: broadcasts everyone sees, plus any addressed to the viewer.
+
+        Read state and the unread count are tracked per RpcPerson
+      tags:
+        - purple
+      security:
+        - cookieAuth: []
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationUnreadCount"
+          description: ""
   /api/rpc/profile/:
     get:
       operationId: profile
@@ -2700,12 +2925,11 @@ paths:
           name: pending_final_review
           schema:
             type: boolean
-          description: "Filter by pending final review status. First filter by existing
-            final_review_editor assignment. Additional filters: True returns drafts
-            with at least one pending author approval (FinalApproval) or at least one
-            uncompleted action holder. False returns drafts where at least one author
-            approval exists, all author approvals are done, and no action holders are
-            uncompleted."
+          description: "Filter by final review status. False returns drafts whose final
+            review is done: published, or with a final_review_editor assignment that
+            is not withdrawn, at least one author approval, all approvals approved,
+            and no uncompleted action holder. True returns drafts with such an assignment
+            whose final review is not done."
       tags:
         - purple
       security:
@@ -2755,6 +2979,25 @@ paths:
                 items:
                   $ref: "#/components/schemas/RpcPerson"
           description: ""
+    post:
+      operationId: rpc_person_create
+      tags:
+        - purple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRpcPersonRequest"
+        required: true
+      security:
+        - cookieAuth: []
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateRpcPerson"
+          description: ""
   /api/rpc/rpc_person/{person_id}/assignments/:
     get:
       operationId: rpc_person_assignments_list
@@ -2781,6 +3024,29 @@ paths:
                 items:
                   $ref: "#/components/schemas/NestedAssignment"
           description: ""
+  /api/rpc/rpc_person/{person_id}/assignments/completed/:
+    get:
+      operationId: rpc_person_assignments_completed_list
+      description: Completed assignments for the person, newest first.
+      parameters:
+        - in: path
+          name: person_id
+          schema:
+            type: integer
+          required: true
+      tags:
+        - purple
+      security:
+        - cookieAuth: []
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CompletedAssignment"
+          description: ""
   /api/rpc/rpc_person/{id}/:
     get:
       operationId: rpc_person_retrieve
@@ -2793,6 +3059,31 @@ paths:
           required: true
       tags:
         - purple
+      security:
+        - cookieAuth: []
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RpcPerson"
+          description: ""
+    patch:
+      operationId: rpc_person_partial_update
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          description: A unique integer value identifying this rpc person.
+          required: true
+      tags:
+        - purple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PatchedRpcPersonRequest"
       security:
         - cookieAuth: []
       responses:
@@ -3870,6 +4161,22 @@ components:
       required:
         - name
         - slug
+    CapabilityRequest:
+      type: object
+      properties:
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 32
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        desc:
+          type: string
+      required:
+        - name
+        - slug
     Cluster:
       type: object
       description: |-
@@ -3890,7 +4197,10 @@ components:
           readOnly: true
         is_active:
           type: boolean
-          description: Active only while more than one document is still unpublished.
+          description: |-
+            Active while more than one document is unpublished, or while the one
+            left still has a reference not yet received, directly or further down the
+            chain.
           readOnly: true
       required:
         - number
@@ -3960,7 +4270,9 @@ components:
           format: date-time
           readOnly: true
         by:
-          type: string
+          allOf:
+            - $ref: "#/components/schemas/BaseDatatrackerPerson"
+          nullable: true
           readOnly: true
         type:
           type: string
@@ -3980,6 +4292,37 @@ components:
       required:
         - name
         - order
+    ClusterNote:
+      type: object
+      description: |-
+        Serialize the note for a Cluster.
+
+        Also used for a note that has never been saved, so updated_at can be null.
+      properties:
+        text:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        updated_by:
+          allOf:
+            - $ref: "#/components/schemas/BaseDatatrackerPerson"
+          readOnly: true
+      required:
+        - text
+    ClusterNoteRequest:
+      type: object
+      description: |-
+        Serialize the note for a Cluster.
+
+        Also used for a note that has never been saved, so updated_at can be null.
+      properties:
+        text:
+          type: string
+      required:
+        - text
     ClusterReorderDocumentsRequest:
       type: object
       description: Serializer for reordering documents in a cluster
@@ -4062,6 +4405,55 @@ components:
         * `fuchsia` - fuchsia
         * `pink` - pink
         * `rose` - rose
+    CompletedAssignment:
+      type: object
+      description: A finished assignment with just enough of its document to list
+        it.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        role:
+          type: string
+        comment:
+          type: string
+        rfc_to_be:
+          allOf:
+            - $ref: "#/components/schemas/CompletedAssignmentDocument"
+          readOnly: true
+        completed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+        - role
+    CompletedAssignmentDocument:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        rfc_number:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        disposition:
+          type: string
+          readOnly: true
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+        labels:
+          type: array
+          items:
+            type: integer
+          readOnly: true
     CreateActionHolder:
       type: object
       description: Serializer for creating ActionHolder instances
@@ -4135,9 +4527,13 @@ components:
           type: string
           format: date-time
           readOnly: true
+          nullable: true
         approver:
           allOf:
             - $ref: "#/components/schemas/BaseDatatrackerPerson"
+          readOnly: true
+        approver_is_editor:
+          type: boolean
           readOnly: true
         approved:
           type: string
@@ -4294,8 +4690,6 @@ components:
             * `no_actions` - This document has no IANA actions
             * `not_completed` - IANA has not completed actions in draft
             * `completed` - IANA has completed actions in draft
-            * `changes_required` - Changes to registries are required due to RFC edits
-            * `reconciled` - IANA has reconciled changes between draft and RFC
         consensus:
           type: boolean
           nullable: true
@@ -4307,6 +4701,53 @@ components:
         - stream
         - submitted_format
         - title
+    CreateRpcPerson:
+      type: object
+      description: Create an RpcPerson, linking the datatracker account by its login
+        email.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        hours_per_week:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        roles:
+          type: array
+          items:
+            type: string
+        manager:
+          type: integer
+          nullable: true
+        is_active:
+          type: boolean
+    CreateRpcPersonRequest:
+      type: object
+      description: Create an RpcPerson, linking the datatracker account by its login
+        email.
+      properties:
+        datatracker_email:
+          type: string
+          format: email
+          writeOnly: true
+          minLength: 1
+        hours_per_week:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        roles:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        manager:
+          type: integer
+          nullable: true
+        is_active:
+          type: boolean
+      required:
+        - datatracker_email
     CreateRpcRelatedDocumentRequest:
       type: object
       description: Serializer for creating a related document for an RfcToBe
@@ -4321,10 +4762,12 @@ components:
           type: string
           writeOnly: true
           minLength: 1
+        target_rfc_number:
+          type: integer
+          writeOnly: true
       required:
         - relationship
         - source
-        - target_draft_name
     DatatrackerPerson:
       type: object
       description: Serializer a DatatrackerPerson, including all the bells and whistles
@@ -4454,6 +4897,52 @@ components:
             - $ref: "#/components/schemas/Name"
           nullable: true
           readOnly: true
+    EditorialNote:
+      type: object
+      description: |-
+        Serialize the editorial notes for an RfcToBe
+
+        Also used for a note that has never been saved, so updated_at can be null.
+      properties:
+        text:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        updated_by:
+          allOf:
+            - $ref: "#/components/schemas/BaseDatatrackerPerson"
+          readOnly: true
+      required:
+        - text
+    EditorialNoteRequest:
+      type: object
+      description: |-
+        Serialize the editorial notes for an RfcToBe
+
+        Also used for a note that has never been saved, so updated_at can be null.
+      properties:
+        text:
+          type: string
+      required:
+        - text
+    EnqueuePermissionDenied:
+      type: object
+      properties:
+        detail:
+          type: string
+      required:
+        - detail
+    EventTypeEnum:
+      enum:
+        - unblocked
+        - repo_not_created
+      type: string
+      description: |-
+        * `unblocked` - document unblocked
+        * `repo_not_created` - document repo not created
     FinalApproval:
       type: object
       description: Serialize final approval information for an RfcToBe
@@ -4469,9 +4958,13 @@ components:
           type: string
           format: date-time
           readOnly: true
+          nullable: true
         approver:
           allOf:
             - $ref: "#/components/schemas/BaseDatatrackerPerson"
+          readOnly: true
+        approver_is_editor:
+          type: boolean
           readOnly: true
         approved:
           type: string
@@ -4593,15 +5086,11 @@ components:
         - no_actions
         - not_completed
         - completed
-        - changes_required
-        - reconciled
       type: string
       description: |-
         * `no_actions` - This document has no IANA actions
         * `not_completed` - IANA has not completed actions in draft
         * `completed` - IANA has completed actions in draft
-        * `changes_required` - Changes to registries are required due to RFC edits
-        * `reconciled` - IANA has reconciled changes between draft and RFC
     KindEnum:
       enum:
         - blocked
@@ -4644,6 +5133,17 @@ components:
       required:
         - slug
         - text
+    LabelCount:
+      type: object
+      description: Number of docs carrying one label in a period.
+      properties:
+        slug:
+          type: string
+        count:
+          type: integer
+      required:
+        - count
+        - slug
     LabelRequest:
       type: object
       properties:
@@ -4856,6 +5356,9 @@ components:
           maximum: 2147483647
           minimum: 0
           nullable: true
+        disposition:
+          type: string
+          readOnly: true
     MinimalRfcToBeRequest:
       type: object
       properties:
@@ -4870,12 +5373,14 @@ components:
         - finalreview
         - publication
         - enqueuing
+        - intake
       type: string
       description: |-
         * `blank` - freeform
         * `finalreview` - final review notification
         * `publication` - publication announcement
         * `enqueuing` - enqueuing notification
+        * `intake` - intake form
     Name:
       type: object
       description: Serialize any Name subclass
@@ -4951,6 +5456,38 @@ components:
           nullable: true
       required:
         - role
+    Notification:
+      type: object
+      description: In-app notification, with a per-request unread flag from the read
+        watermark.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        event_type:
+          $ref: "#/components/schemas/EventTypeEnum"
+        draft_name:
+          type: string
+          readOnly: true
+        message:
+          type: string
+          maxLength: 255
+        created:
+          type: string
+          format: date-time
+        unread:
+          type: boolean
+          readOnly: true
+      required:
+        - event_type
+        - message
+    NotificationUnreadCount:
+      type: object
+      properties:
+        count:
+          type: integer
+      required:
+        - count
     PaginatedBaseDatatrackerPersonList:
       type: object
       required:
@@ -5020,6 +5557,29 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/DocumentComment"
+    PaginatedNotificationList:
+      type: object
+      required:
+        - count
+        - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: "#/components/schemas/Notification"
     PaginatedRfcToBeList:
       type: object
       required:
@@ -5274,8 +5834,6 @@ components:
             * `no_actions` - This document has no IANA actions
             * `not_completed` - IANA has not completed actions in draft
             * `completed` - IANA has completed actions in draft
-            * `changes_required` - Changes to registries are required due to RFC edits
-            * `reconciled` - IANA has reconciled changes between draft and RFC
         repository:
           type: string
           description: Repository name (e.g., ietf-tools/purple)
@@ -5292,6 +5850,21 @@ components:
           type: string
           description: Revision of draft being worked on.
           maxLength: 16
+    PatchedRpcPersonRequest:
+      type: object
+      description: |-
+        Serialize an RpcPerson
+
+        To avoid datatracker API calls, use the `name_map` parameter to
+        pass a dict mapping datatracker Person ID to name (designed for use
+        with the `get_persons()` API endpoint).
+      properties:
+        hours_per_week:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        is_active:
+          type: boolean
     PatchedRpcRelatedDocumentRequest:
       type: object
       description: Serializer for related document for an RfcToBe
@@ -5384,7 +5957,10 @@ components:
           readOnly: true
         is_active:
           type: boolean
-          description: Active only while more than one document is still unpublished.
+          description: |-
+            Active while more than one document is unpublished, or while the one
+            left still has a reference not yet received, directly or further down the
+            chain.
           readOnly: true
       required:
         - number
@@ -5519,6 +6095,9 @@ components:
           items:
             $ref: "#/components/schemas/RfcToBeBlockingReason"
           readOnly: true
+        is_blocked:
+          type: boolean
+          readOnly: true
         authors:
           type: array
           items:
@@ -5560,7 +6139,6 @@ components:
         rev:
           type: string
           readOnly: true
-          nullable: true
         final_review_started_at:
           type: string
           format: date-time
@@ -5711,17 +6289,38 @@ components:
         avg_pct_blocked_all:
           type: number
           format: double
+        avg_weeks_to_final_review:
+          type: number
+          format: double
+          nullable: true
+        avg_weeks_in_queue:
+          type: number
+          format: double
+          nullable: true
+        docs_in_queue_end:
+          type: integer
+        docs_in_cluster:
+          type: integer
+        label_counts:
+          type: array
+          items:
+            $ref: "#/components/schemas/LabelCount"
         legacy_included:
           type: boolean
       required:
         - avg_pct_blocked
         - avg_pct_blocked_all
+        - avg_weeks_in_queue
+        - avg_weeks_to_final_review
         - docs_at_start
         - docs_blocked_entire
         - docs_entered
         - docs_entered_missing_ref
+        - docs_in_cluster
+        - docs_in_queue_end
         - end
         - label
+        - label_counts
         - legacy_included
         - pages_at_start
         - pages_blocked_end
@@ -5845,6 +6444,9 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/RfcToBeBlockingReason"
+          readOnly: true
+        is_blocked:
+          type: boolean
           readOnly: true
       required:
         - disposition
@@ -6155,6 +6757,9 @@ components:
           items:
             $ref: "#/components/schemas/RfcToBeBlockingReason"
           readOnly: true
+        is_blocked:
+          type: boolean
+          readOnly: true
         stream_manager:
           allOf:
             - $ref: "#/components/schemas/BaseDatatrackerPerson"
@@ -6291,8 +6896,6 @@ components:
             * `no_actions` - This document has no IANA actions
             * `not_completed` - IANA has not completed actions in draft
             * `completed` - IANA has completed actions in draft
-            * `changes_required` - Changes to registries are required due to RFC edits
-            * `reconciled` - IANA has reconciled changes between draft and RFC
         repository:
           type: string
           description: Repository name (e.g., ietf-tools/purple)
@@ -6336,10 +6939,12 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Capability"
+          readOnly: true
         roles:
           type: array
           items:
             $ref: "#/components/schemas/RpcRole"
+          readOnly: true
         is_active:
           type: boolean
         email:
@@ -6354,9 +6959,6 @@ components:
           type: string
           format: uri
           readOnly: true
-      required:
-        - capabilities
-        - roles
     RpcRelatedDocument:
       type: object
       description: Serializer for related document for an RfcToBe
@@ -6768,6 +7370,10 @@ components:
           format: date-time
           readOnly: true
   securitySchemes:
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-KEY
     cookieAuth:
       type: apiKey
       in: cookie

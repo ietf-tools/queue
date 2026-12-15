@@ -10,6 +10,7 @@ Name | Type
 `relationship` | string
 `source` | number
 `targetDraftName` | string
+`targetRfcNumber` | number
 
 ## Example
 
@@ -21,6 +22,7 @@ const example = {
   "relationship": null,
   "source": null,
   "targetDraftName": null,
+  "targetRfcNumber": null,
 } satisfies CreateRpcRelatedDocumentRequest
 
 console.log(example)

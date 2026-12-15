@@ -29,8 +29,11 @@ import type {
   Capability,
   Cluster,
   ClusterAddRemoveDocumentRequest,
+  ClusterNote,
+  ClusterNoteRequest,
   ClusterReorderDocumentsRequest,
   ClusterRequest,
+  CompletedAssignment,
   CreateActionHolder,
   CreateActionHolderRequest,
   CreateFinalApproval,
@@ -38,12 +41,17 @@ import type {
   CreateRfcAuthor,
   CreateRfcAuthorRequest,
   CreateRfcToBeRequest,
+  CreateRpcPerson,
+  CreateRpcPersonRequest,
   CreateRpcRelatedDocumentRequest,
   DeleteMetadataBadRequestResponse,
   DeleteMetadataNotFoundResponse,
   DocumentAssignment,
   DocumentComment,
   DocumentCommentRequest,
+  EditorialNote,
+  EditorialNoteRequest,
+  EnqueuePermissionDenied,
   FinalApproval,
   FinalApprovalRequest,
   History,
@@ -58,9 +66,11 @@ import type {
   MetadataValidationResults,
   Name,
   NestedAssignment,
+  NotificationUnreadCount,
   PaginatedBaseDatatrackerPersonList,
   PaginatedClusterMemberHistoryList,
   PaginatedDocumentCommentList,
+  PaginatedNotificationList,
   PaginatedRfcToBeList,
   PatchedActionHolderRequest,
   PatchedAdditionalEmailRequest,
@@ -72,6 +82,7 @@ import type {
   PatchedLabelRequest,
   PatchedRfcAuthorRequest,
   PatchedRfcToBeRequest,
+  PatchedRpcPersonRequest,
   PatchedRpcRelatedDocumentRequest,
   PatchedSubseriesMemberRequest,
   PatchedUnusableRfcNumberRequest,
@@ -138,10 +149,16 @@ import {
     ClusterToJSON,
     ClusterAddRemoveDocumentRequestFromJSON,
     ClusterAddRemoveDocumentRequestToJSON,
+    ClusterNoteFromJSON,
+    ClusterNoteToJSON,
+    ClusterNoteRequestFromJSON,
+    ClusterNoteRequestToJSON,
     ClusterReorderDocumentsRequestFromJSON,
     ClusterReorderDocumentsRequestToJSON,
     ClusterRequestFromJSON,
     ClusterRequestToJSON,
+    CompletedAssignmentFromJSON,
+    CompletedAssignmentToJSON,
     CreateActionHolderFromJSON,
     CreateActionHolderToJSON,
     CreateActionHolderRequestFromJSON,
@@ -156,6 +173,10 @@ import {
     CreateRfcAuthorRequestToJSON,
     CreateRfcToBeRequestFromJSON,
     CreateRfcToBeRequestToJSON,
+    CreateRpcPersonFromJSON,
+    CreateRpcPersonToJSON,
+    CreateRpcPersonRequestFromJSON,
+    CreateRpcPersonRequestToJSON,
     CreateRpcRelatedDocumentRequestFromJSON,
     CreateRpcRelatedDocumentRequestToJSON,
     DeleteMetadataBadRequestResponseFromJSON,
@@ -168,6 +189,12 @@ import {
     DocumentCommentToJSON,
     DocumentCommentRequestFromJSON,
     DocumentCommentRequestToJSON,
+    EditorialNoteFromJSON,
+    EditorialNoteToJSON,
+    EditorialNoteRequestFromJSON,
+    EditorialNoteRequestToJSON,
+    EnqueuePermissionDeniedFromJSON,
+    EnqueuePermissionDeniedToJSON,
     FinalApprovalFromJSON,
     FinalApprovalToJSON,
     FinalApprovalRequestFromJSON,
@@ -196,12 +223,16 @@ import {
     NameToJSON,
     NestedAssignmentFromJSON,
     NestedAssignmentToJSON,
+    NotificationUnreadCountFromJSON,
+    NotificationUnreadCountToJSON,
     PaginatedBaseDatatrackerPersonListFromJSON,
     PaginatedBaseDatatrackerPersonListToJSON,
     PaginatedClusterMemberHistoryListFromJSON,
     PaginatedClusterMemberHistoryListToJSON,
     PaginatedDocumentCommentListFromJSON,
     PaginatedDocumentCommentListToJSON,
+    PaginatedNotificationListFromJSON,
+    PaginatedNotificationListToJSON,
     PaginatedRfcToBeListFromJSON,
     PaginatedRfcToBeListToJSON,
     PatchedActionHolderRequestFromJSON,
@@ -224,6 +255,8 @@ import {
     PatchedRfcAuthorRequestToJSON,
     PatchedRfcToBeRequestFromJSON,
     PatchedRfcToBeRequestToJSON,
+    PatchedRpcPersonRequestFromJSON,
+    PatchedRpcPersonRequestToJSON,
     PatchedRpcRelatedDocumentRequestFromJSON,
     PatchedRpcRelatedDocumentRequestToJSON,
     PatchedSubseriesMemberRequestFromJSON,
@@ -356,6 +389,15 @@ export interface ClustersHistoryListRequest {
 export interface ClustersListRequest {
     isActive?: boolean;
     ordering?: string;
+}
+
+export interface ClustersNoteRetrieveRequest {
+    number: number;
+}
+
+export interface ClustersNoteUpdateRequest {
+    number: number;
+    clusterNoteRequest: ClusterNoteRequest;
 }
 
 export interface ClustersPartialUpdateRequest {
@@ -538,6 +580,11 @@ export interface DocumentsCommentsCreateRequest {
     documentCommentRequest: DocumentCommentRequest;
 }
 
+export interface DocumentsCommentsDestroyRequest {
+    draftName: string;
+    id: number;
+}
+
 export interface DocumentsCommentsListRequest {
     draftName: string;
     limit?: number;
@@ -560,8 +607,21 @@ export interface DocumentsCreateRequest {
     rfcToBeRequest: RfcToBeRequest;
 }
 
+export interface DocumentsCreateRepoRequest {
+    draftName: string;
+}
+
 export interface DocumentsDestroyRequest {
     draftName: string;
+}
+
+export interface DocumentsEditorialNoteRetrieveRequest {
+    draftName: string;
+}
+
+export interface DocumentsEditorialNoteUpdateRequest {
+    draftName: string;
+    editorialNoteRequest: EditorialNoteRequest;
 }
 
 export interface DocumentsEnqueueRequest {
@@ -778,6 +838,11 @@ export interface MetadataValidationResultsSyncRequest {
     syncMetadataRequestRequest: SyncMetadataRequestRequest;
 }
 
+export interface NotificationsListRequest {
+    limit?: number;
+    offset?: number;
+}
+
 export interface ProfileRetrieveDemoOnlyRequest {
     rpcPersonId: number;
 }
@@ -788,12 +853,25 @@ export interface QueueListRequest {
     pendingFinalReview?: boolean;
 }
 
+export interface RpcPersonAssignmentsCompletedListRequest {
+    personId: number;
+}
+
 export interface RpcPersonAssignmentsListRequest {
     personId: number;
 }
 
+export interface RpcPersonCreateRequest {
+    createRpcPersonRequest: CreateRpcPersonRequest;
+}
+
 export interface RpcPersonListRequest {
     isActive?: boolean;
+}
+
+export interface RpcPersonPartialUpdateRequest {
+    id: number;
+    patchedRpcPersonRequest?: PatchedRpcPersonRequest;
 }
 
 export interface RpcPersonRetrieveRequest {
@@ -911,6 +989,10 @@ export class PurpleApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // apiKeyAuth authentication
+        }
+
 
         let urlPath = `/api/pubq/clusters/`;
 
@@ -952,6 +1034,10 @@ export class PurpleApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // apiKeyAuth authentication
+        }
 
 
         let urlPath = `/api/pubq/clusters/{number}/`;
@@ -1000,6 +1086,10 @@ export class PurpleApi extends runtime.BaseAPI {
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // apiKeyAuth authentication
+        }
 
 
         let urlPath = `/api/pubq/queue/`;
@@ -1569,6 +1659,106 @@ export class PurpleApi extends runtime.BaseAPI {
      */
     async clustersList(requestParameters: ClustersListRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Cluster>> {
         const response = await this.clustersListRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for clustersNoteRetrieve without sending the request
+     */
+    async clustersNoteRetrieveRequestOpts(requestParameters: ClustersNoteRetrieveRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['number'] == null) {
+            throw new runtime.RequiredError(
+                'number',
+                'Required parameter "number" was null or undefined when calling clustersNoteRetrieve().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/rpc/clusters/{number}/note/`;
+        urlPath = urlPath.replace(`{${"number"}}`, encodeURIComponent(String(requestParameters['number'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Read or replace the note for a Cluster.  A cluster has at most one note. GET returns an empty, unsaved note until one has been saved. PUT creates the note or replaces it.
+     */
+    async clustersNoteRetrieveRaw(requestParameters: ClustersNoteRetrieveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ClusterNote>> {
+        const requestOptions = await this.clustersNoteRetrieveRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ClusterNoteFromJSON(jsonValue));
+    }
+
+    /**
+     * Read or replace the note for a Cluster.  A cluster has at most one note. GET returns an empty, unsaved note until one has been saved. PUT creates the note or replaces it.
+     */
+    async clustersNoteRetrieve(requestParameters: ClustersNoteRetrieveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ClusterNote> {
+        const response = await this.clustersNoteRetrieveRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for clustersNoteUpdate without sending the request
+     */
+    async clustersNoteUpdateRequestOpts(requestParameters: ClustersNoteUpdateRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['number'] == null) {
+            throw new runtime.RequiredError(
+                'number',
+                'Required parameter "number" was null or undefined when calling clustersNoteUpdate().'
+            );
+        }
+
+        if (requestParameters['clusterNoteRequest'] == null) {
+            throw new runtime.RequiredError(
+                'clusterNoteRequest',
+                'Required parameter "clusterNoteRequest" was null or undefined when calling clustersNoteUpdate().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/api/rpc/clusters/{number}/note/`;
+        urlPath = urlPath.replace(`{${"number"}}`, encodeURIComponent(String(requestParameters['number'])));
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ClusterNoteRequestToJSON(requestParameters['clusterNoteRequest']),
+        };
+    }
+
+    /**
+     * Read or replace the note for a Cluster.  A cluster has at most one note. GET returns an empty, unsaved note until one has been saved. PUT creates the note or replaces it.
+     */
+    async clustersNoteUpdateRaw(requestParameters: ClustersNoteUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ClusterNote>> {
+        const requestOptions = await this.clustersNoteUpdateRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ClusterNoteFromJSON(jsonValue));
+    }
+
+    /**
+     * Read or replace the note for a Cluster.  A cluster has at most one note. GET returns an empty, unsaved note until one has been saved. PUT creates the note or replaces it.
+     */
+    async clustersNoteUpdate(requestParameters: ClustersNoteUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ClusterNote> {
+        const response = await this.clustersNoteUpdateRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -3408,6 +3598,58 @@ export class PurpleApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for documentsCommentsDestroy without sending the request
+     */
+    async documentsCommentsDestroyRequestOpts(requestParameters: DocumentsCommentsDestroyRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['draftName'] == null) {
+            throw new runtime.RequiredError(
+                'draftName',
+                'Required parameter "draftName" was null or undefined when calling documentsCommentsDestroy().'
+            );
+        }
+
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling documentsCommentsDestroy().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/rpc/documents/{draft_name}/comments/{id}/`;
+        urlPath = urlPath.replace(`{${"draft_name"}}`, encodeURIComponent(String(requestParameters['draftName'])));
+        urlPath = urlPath.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * ViewSet for comments on an RfcToBe or datatracker Document
+     */
+    async documentsCommentsDestroyRaw(requestParameters: DocumentsCommentsDestroyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.documentsCommentsDestroyRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * ViewSet for comments on an RfcToBe or datatracker Document
+     */
+    async documentsCommentsDestroy(requestParameters: DocumentsCommentsDestroyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.documentsCommentsDestroyRaw(requestParameters, initOverrides);
+    }
+
+    /**
      * Creates request options for documentsCommentsList without sending the request
      */
     async documentsCommentsListRequestOpts(requestParameters: DocumentsCommentsListRequest): Promise<runtime.RequestOpts> {
@@ -3625,6 +3867,50 @@ export class PurpleApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for documentsCreateRepo without sending the request
+     */
+    async documentsCreateRepoRequestOpts(requestParameters: DocumentsCreateRepoRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['draftName'] == null) {
+            throw new runtime.RequiredError(
+                'draftName',
+                'Required parameter "draftName" was null or undefined when calling documentsCreateRepo().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/rpc/documents/{draft__name}/create_repo/`;
+        urlPath = urlPath.replace(`{${"draft__name"}}`, encodeURIComponent(String(requestParameters['draftName'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Retry creating the document\'s repository in the background. Only a failure is reported, as a notification to the caller.
+     */
+    async documentsCreateRepoRaw(requestParameters: DocumentsCreateRepoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.documentsCreateRepoRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Retry creating the document\'s repository in the background. Only a failure is reported, as a notification to the caller.
+     */
+    async documentsCreateRepo(requestParameters: DocumentsCreateRepoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.documentsCreateRepoRaw(requestParameters, initOverrides);
+    }
+
+    /**
      * Creates request options for documentsDestroy without sending the request
      */
     async documentsDestroyRequestOpts(requestParameters: DocumentsDestroyRequest): Promise<runtime.RequestOpts> {
@@ -3664,6 +3950,106 @@ export class PurpleApi extends runtime.BaseAPI {
      */
     async documentsDestroy(requestParameters: DocumentsDestroyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.documentsDestroyRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for documentsEditorialNoteRetrieve without sending the request
+     */
+    async documentsEditorialNoteRetrieveRequestOpts(requestParameters: DocumentsEditorialNoteRetrieveRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['draftName'] == null) {
+            throw new runtime.RequiredError(
+                'draftName',
+                'Required parameter "draftName" was null or undefined when calling documentsEditorialNoteRetrieve().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/rpc/documents/{draft_name}/editorial_note/`;
+        urlPath = urlPath.replace(`{${"draft_name"}}`, encodeURIComponent(String(requestParameters['draftName'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Read or replace the editorial notes for an RfcToBe  A document has at most one note. GET answers with an empty, unsaved note until something has been saved, so the client never has to create it explicitly.
+     */
+    async documentsEditorialNoteRetrieveRaw(requestParameters: DocumentsEditorialNoteRetrieveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EditorialNote>> {
+        const requestOptions = await this.documentsEditorialNoteRetrieveRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => EditorialNoteFromJSON(jsonValue));
+    }
+
+    /**
+     * Read or replace the editorial notes for an RfcToBe  A document has at most one note. GET answers with an empty, unsaved note until something has been saved, so the client never has to create it explicitly.
+     */
+    async documentsEditorialNoteRetrieve(requestParameters: DocumentsEditorialNoteRetrieveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EditorialNote> {
+        const response = await this.documentsEditorialNoteRetrieveRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for documentsEditorialNoteUpdate without sending the request
+     */
+    async documentsEditorialNoteUpdateRequestOpts(requestParameters: DocumentsEditorialNoteUpdateRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['draftName'] == null) {
+            throw new runtime.RequiredError(
+                'draftName',
+                'Required parameter "draftName" was null or undefined when calling documentsEditorialNoteUpdate().'
+            );
+        }
+
+        if (requestParameters['editorialNoteRequest'] == null) {
+            throw new runtime.RequiredError(
+                'editorialNoteRequest',
+                'Required parameter "editorialNoteRequest" was null or undefined when calling documentsEditorialNoteUpdate().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/api/rpc/documents/{draft_name}/editorial_note/`;
+        urlPath = urlPath.replace(`{${"draft_name"}}`, encodeURIComponent(String(requestParameters['draftName'])));
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EditorialNoteRequestToJSON(requestParameters['editorialNoteRequest']),
+        };
+    }
+
+    /**
+     * Read or replace the editorial notes for an RfcToBe  A document has at most one note. GET answers with an empty, unsaved note until something has been saved, so the client never has to create it explicitly.
+     */
+    async documentsEditorialNoteUpdateRaw(requestParameters: DocumentsEditorialNoteUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EditorialNote>> {
+        const requestOptions = await this.documentsEditorialNoteUpdateRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => EditorialNoteFromJSON(jsonValue));
+    }
+
+    /**
+     * Read or replace the editorial notes for an RfcToBe  A document has at most one note. GET answers with an empty, unsaved note until something has been saved, so the client never has to create it explicitly.
+     */
+    async documentsEditorialNoteUpdate(requestParameters: DocumentsEditorialNoteUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EditorialNote> {
+        const response = await this.documentsEditorialNoteUpdateRaw(requestParameters, initOverrides);
+        return await response.value();
     }
 
     /**
@@ -5868,6 +6254,124 @@ export class PurpleApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for notificationsList without sending the request
+     */
+    async notificationsListRequestOpts(requestParameters: NotificationsListRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        if (requestParameters['offset'] != null) {
+            queryParameters['offset'] = requestParameters['offset'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/rpc/notifications/`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * In-app notifications: broadcasts everyone sees, plus any addressed to the viewer.  Read state and the unread count are tracked per RpcPerson
+     */
+    async notificationsListRaw(requestParameters: NotificationsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedNotificationList>> {
+        const requestOptions = await this.notificationsListRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PaginatedNotificationListFromJSON(jsonValue));
+    }
+
+    /**
+     * In-app notifications: broadcasts everyone sees, plus any addressed to the viewer.  Read state and the unread count are tracked per RpcPerson
+     */
+    async notificationsList(requestParameters: NotificationsListRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedNotificationList> {
+        const response = await this.notificationsListRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for notificationsMarkRead without sending the request
+     */
+    async notificationsMarkReadRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/rpc/notifications/mark_read/`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * In-app notifications: broadcasts everyone sees, plus any addressed to the viewer.  Read state and the unread count are tracked per RpcPerson
+     */
+    async notificationsMarkReadRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.notificationsMarkReadRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * In-app notifications: broadcasts everyone sees, plus any addressed to the viewer.  Read state and the unread count are tracked per RpcPerson
+     */
+    async notificationsMarkRead(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.notificationsMarkReadRaw(initOverrides);
+    }
+
+    /**
+     * Creates request options for notificationsUnreadCount without sending the request
+     */
+    async notificationsUnreadCountRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/rpc/notifications/unread_count/`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * In-app notifications: broadcasts everyone sees, plus any addressed to the viewer.  Read state and the unread count are tracked per RpcPerson
+     */
+    async notificationsUnreadCountRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<NotificationUnreadCount>> {
+        const requestOptions = await this.notificationsUnreadCountRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => NotificationUnreadCountFromJSON(jsonValue));
+    }
+
+    /**
+     * In-app notifications: broadcasts everyone sees, plus any addressed to the viewer.  Read state and the unread count are tracked per RpcPerson
+     */
+    async notificationsUnreadCount(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<NotificationUnreadCount> {
+        const response = await this.notificationsUnreadCountRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for profile without sending the request
      */
     async profileRequestOpts(): Promise<runtime.RequestOpts> {
@@ -6034,6 +6538,51 @@ export class PurpleApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for rpcPersonAssignmentsCompletedList without sending the request
+     */
+    async rpcPersonAssignmentsCompletedListRequestOpts(requestParameters: RpcPersonAssignmentsCompletedListRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['personId'] == null) {
+            throw new runtime.RequiredError(
+                'personId',
+                'Required parameter "personId" was null or undefined when calling rpcPersonAssignmentsCompletedList().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/api/rpc/rpc_person/{person_id}/assignments/completed/`;
+        urlPath = urlPath.replace(`{${"person_id"}}`, encodeURIComponent(String(requestParameters['personId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Completed assignments for the person, newest first.
+     */
+    async rpcPersonAssignmentsCompletedListRaw(requestParameters: RpcPersonAssignmentsCompletedListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<CompletedAssignment>>> {
+        const requestOptions = await this.rpcPersonAssignmentsCompletedListRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(CompletedAssignmentFromJSON));
+    }
+
+    /**
+     * Completed assignments for the person, newest first.
+     */
+    async rpcPersonAssignmentsCompletedList(requestParameters: RpcPersonAssignmentsCompletedListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<CompletedAssignment>> {
+        const response = await this.rpcPersonAssignmentsCompletedListRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for rpcPersonAssignmentsList without sending the request
      */
     async rpcPersonAssignmentsListRequestOpts(requestParameters: RpcPersonAssignmentsListRequest): Promise<runtime.RequestOpts> {
@@ -6079,6 +6628,51 @@ export class PurpleApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for rpcPersonCreate without sending the request
+     */
+    async rpcPersonCreateRequestOpts(requestParameters: RpcPersonCreateRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['createRpcPersonRequest'] == null) {
+            throw new runtime.RequiredError(
+                'createRpcPersonRequest',
+                'Required parameter "createRpcPersonRequest" was null or undefined when calling rpcPersonCreate().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/api/rpc/rpc_person/`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CreateRpcPersonRequestToJSON(requestParameters['createRpcPersonRequest']),
+        };
+    }
+
+    /**
+     */
+    async rpcPersonCreateRaw(requestParameters: RpcPersonCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateRpcPerson>> {
+        const requestOptions = await this.rpcPersonCreateRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateRpcPersonFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async rpcPersonCreate(requestParameters: RpcPersonCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateRpcPerson> {
+        const response = await this.rpcPersonCreateRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for rpcPersonList without sending the request
      */
     async rpcPersonListRequestOpts(requestParameters: RpcPersonListRequest): Promise<runtime.RequestOpts> {
@@ -6114,6 +6708,52 @@ export class PurpleApi extends runtime.BaseAPI {
      */
     async rpcPersonList(requestParameters: RpcPersonListRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<RpcPerson>> {
         const response = await this.rpcPersonListRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for rpcPersonPartialUpdate without sending the request
+     */
+    async rpcPersonPartialUpdateRequestOpts(requestParameters: RpcPersonPartialUpdateRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling rpcPersonPartialUpdate().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/api/rpc/rpc_person/{id}/`;
+        urlPath = urlPath.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PatchedRpcPersonRequestToJSON(requestParameters['patchedRpcPersonRequest']),
+        };
+    }
+
+    /**
+     */
+    async rpcPersonPartialUpdateRaw(requestParameters: RpcPersonPartialUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RpcPerson>> {
+        const requestOptions = await this.rpcPersonPartialUpdateRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => RpcPersonFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async rpcPersonPartialUpdate(requestParameters: RpcPersonPartialUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RpcPerson> {
+        const response = await this.rpcPersonPartialUpdateRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

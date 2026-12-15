@@ -61,13 +61,13 @@ export interface RpcPerson {
      * @type {Array<Capability>}
      * @memberof RpcPerson
      */
-    capabilities: Array<Capability>;
+    readonly capabilities?: Array<Capability>;
     /**
      * 
      * @type {Array<RpcRole>}
      * @memberof RpcPerson
      */
-    roles: Array<RpcRole>;
+    readonly roles?: Array<RpcRole>;
     /**
      * 
      * @type {boolean}
@@ -98,8 +98,6 @@ export interface RpcPerson {
  * Check if a given object implements the RpcPerson interface.
  */
 export function instanceOfRpcPerson(value: object): value is RpcPerson {
-    if (!('capabilities' in value) || value['capabilities'] === undefined) return false;
-    if (!('roles' in value) || value['roles'] === undefined) return false;
     return true;
 }
 
@@ -116,8 +114,8 @@ export function RpcPersonFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         'id': json['id'] == null ? undefined : json['id'],
         'name': json['name'] == null ? undefined : json['name'],
         'hoursPerWeek': json['hours_per_week'] == null ? undefined : json['hours_per_week'],
-        'capabilities': ((json['capabilities'] as Array<any>).map(CapabilityFromJSON)),
-        'roles': ((json['roles'] as Array<any>).map(RpcRoleFromJSON)),
+        'capabilities': json['capabilities'] == null ? undefined : ((json['capabilities'] as Array<any>).map(CapabilityFromJSON)),
+        'roles': json['roles'] == null ? undefined : ((json['roles'] as Array<any>).map(RpcRoleFromJSON)),
         'isActive': json['is_active'] == null ? undefined : json['is_active'],
         'email': json['email'] == null ? undefined : json['email'],
         'picture': json['picture'] == null ? undefined : json['picture'],
@@ -129,7 +127,7 @@ export function RpcPersonToJSON(json: any): RpcPerson {
     return RpcPersonToJSONTyped(json, false);
 }
 
-export function RpcPersonToJSONTyped(value?: Omit<RpcPerson, 'id'|'name'|'email'|'picture'|'datatracker_url'> | null, ignoreDiscriminator: boolean = false): any {
+export function RpcPersonToJSONTyped(value?: Omit<RpcPerson, 'id'|'name'|'capabilities'|'roles'|'email'|'picture'|'datatracker_url'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -137,8 +135,6 @@ export function RpcPersonToJSONTyped(value?: Omit<RpcPerson, 'id'|'name'|'email'
     return {
         
         'hours_per_week': value['hoursPerWeek'],
-        'capabilities': ((value['capabilities'] as Array<any>).map(CapabilityToJSON)),
-        'roles': ((value['roles'] as Array<any>).map(RpcRoleToJSON)),
         'is_active': value['isActive'],
     };
 }

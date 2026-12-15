@@ -24,6 +24,7 @@ Name | Type
 `finalApproval` | [Array&lt;FinalApproval&gt;](FinalApproval.md)
 `ianaStatus` | [IanaStatus](IanaStatus.md)
 `blockingReasons` | [Array&lt;RfcToBeBlockingReason&gt;](RfcToBeBlockingReason.md)
+`isBlocked` | boolean
 `authors` | [Array&lt;PublicQueueAuthor&gt;](PublicQueueAuthor.md)
 `approvalLogMessage` | [Array&lt;ApprovalLogMessage&gt;](ApprovalLogMessage.md)
 `stream` | string
@@ -61,6 +62,7 @@ const example = {
   "finalApproval": null,
   "ianaStatus": null,
   "blockingReasons": null,
+  "isBlocked": null,
   "authors": null,
   "approvalLogMessage": null,
   "stream": null,

@@ -51,13 +51,19 @@ export interface FinalApproval {
      * @type {Date}
      * @memberof FinalApproval
      */
-    readonly requested?: Date;
+    readonly requested?: Date | null;
     /**
      * 
      * @type {BaseDatatrackerPerson}
      * @memberof FinalApproval
      */
     readonly approver?: BaseDatatrackerPerson;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof FinalApproval
+     */
+    readonly approverIsEditor?: boolean;
     /**
      * 
      * @type {Date}
@@ -99,6 +105,7 @@ export function FinalApprovalFromJSONTyped(json: any, ignoreDiscriminator: boole
         'rfcToBe': json['rfc_to_be'] == null ? undefined : MinimalRfcToBeFromJSON(json['rfc_to_be']),
         'requested': json['requested'] == null ? undefined : (new Date(json['requested'])),
         'approver': json['approver'] == null ? undefined : BaseDatatrackerPersonFromJSON(json['approver']),
+        'approverIsEditor': json['approver_is_editor'] == null ? undefined : json['approver_is_editor'],
         'approved': json['approved'] == null ? undefined : (new Date(json['approved'])),
         'overridingApprover': json['overriding_approver'] == null ? undefined : BaseDatatrackerPersonFromJSON(json['overriding_approver']),
         'comment': json['comment'] == null ? undefined : json['comment'],
@@ -109,7 +116,7 @@ export function FinalApprovalToJSON(json: any): FinalApproval {
     return FinalApprovalToJSONTyped(json, false);
 }
 
-export function FinalApprovalToJSONTyped(value?: Omit<FinalApproval, 'id'|'rfc_to_be'|'requested'|'approver'|'overriding_approver'> | null, ignoreDiscriminator: boolean = false): any {
+export function FinalApprovalToJSONTyped(value?: Omit<FinalApproval, 'id'|'rfc_to_be'|'requested'|'approver'|'approver_is_editor'|'overriding_approver'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

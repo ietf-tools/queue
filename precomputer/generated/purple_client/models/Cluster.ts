@@ -44,7 +44,9 @@ export interface Cluster {
      */
     readonly documents?: Array<ClusterMember>;
     /**
-     * Active only while more than one document is still unpublished.
+     * Active while more than one document is unpublished, or while the one
+     * left still has a reference not yet received, directly or further down the
+     * chain.
      * @type {boolean}
      * @memberof Cluster
      */

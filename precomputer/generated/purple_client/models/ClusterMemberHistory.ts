@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime.ts';
+import type { BaseDatatrackerPerson } from './BaseDatatrackerPerson.ts';
+import {
+    BaseDatatrackerPersonFromJSON,
+    BaseDatatrackerPersonFromJSONTyped,
+    BaseDatatrackerPersonToJSON,
+    BaseDatatrackerPersonToJSONTyped,
+} from './BaseDatatrackerPerson.ts';
+
 /**
  * Serialize a HistoricalClusterMember record as a membership change event
  * @export
@@ -27,10 +35,10 @@ export interface ClusterMemberHistory {
     readonly time?: Date;
     /**
      * 
-     * @type {string}
+     * @type {BaseDatatrackerPerson}
      * @memberof ClusterMemberHistory
      */
-    readonly by?: string;
+    readonly by?: BaseDatatrackerPerson | null;
     /**
      * 
      * @type {string}
@@ -63,7 +71,7 @@ export function ClusterMemberHistoryFromJSONTyped(json: any, ignoreDiscriminator
     return {
         
         'time': json['time'] == null ? undefined : (new Date(json['time'])),
-        'by': json['by'] == null ? undefined : json['by'],
+        'by': json['by'] == null ? undefined : BaseDatatrackerPersonFromJSON(json['by']),
         'type': json['type'] == null ? undefined : json['type'],
         'draftName': json['draft_name'] == null ? undefined : json['draft_name'],
     };

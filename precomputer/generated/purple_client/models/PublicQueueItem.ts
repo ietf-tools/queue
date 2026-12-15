@@ -201,6 +201,12 @@ export interface PublicQueueItem {
     readonly blockingReasons?: Array<RfcToBeBlockingReason>;
     /**
      * 
+     * @type {boolean}
+     * @memberof PublicQueueItem
+     */
+    readonly isBlocked?: boolean;
+    /**
+     * 
      * @type {Array<PublicQueueAuthor>}
      * @memberof PublicQueueItem
      */
@@ -264,7 +270,7 @@ export interface PublicQueueItem {
      * @type {string}
      * @memberof PublicQueueItem
      */
-    readonly rev?: string | null;
+    readonly rev?: string;
     /**
      * 
      * @type {Date}
@@ -314,6 +320,7 @@ export function PublicQueueItemFromJSONTyped(json: any, ignoreDiscriminator: boo
         'finalApproval': json['final_approval'] == null ? undefined : ((json['final_approval'] as Array<any>).map(FinalApprovalFromJSON)),
         'ianaStatus': json['iana_status'] == null ? undefined : IanaStatusFromJSON(json['iana_status']),
         'blockingReasons': json['blocking_reasons'] == null ? undefined : ((json['blocking_reasons'] as Array<any>).map(RfcToBeBlockingReasonFromJSON)),
+        'isBlocked': json['is_blocked'] == null ? undefined : json['is_blocked'],
         'authors': ((json['authors'] as Array<any>).map(PublicQueueAuthorFromJSON)),
         'approvalLogMessage': json['approval_log_message'] == null ? undefined : ((json['approval_log_message'] as Array<any>).map(ApprovalLogMessageFromJSON)),
         'stream': json['stream'],
@@ -333,7 +340,7 @@ export function PublicQueueItemToJSON(json: any): PublicQueueItem {
     return PublicQueueItemToJSONTyped(json, false);
 }
 
-export function PublicQueueItemToJSONTyped(value?: Omit<PublicQueueItem, 'id'|'name'|'labels'|'cluster'|'assignment_set'|'actionholder_set'|'pending_activities'|'pages'|'final_approval'|'iana_status'|'blocking_reasons'|'approval_log_message'|'stream_name'|'std_level_name'|'disposition_name'|'group_name'|'references'|'rev'|'final_review_started_at'> | null, ignoreDiscriminator: boolean = false): any {
+export function PublicQueueItemToJSONTyped(value?: Omit<PublicQueueItem, 'id'|'name'|'labels'|'cluster'|'assignment_set'|'actionholder_set'|'pending_activities'|'pages'|'final_approval'|'iana_status'|'blocking_reasons'|'is_blocked'|'approval_log_message'|'stream_name'|'std_level_name'|'disposition_name'|'group_name'|'references'|'rev'|'final_review_started_at'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

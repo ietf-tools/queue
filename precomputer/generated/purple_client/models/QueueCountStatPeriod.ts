@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime.ts';
+import type { LabelCount } from './LabelCount.ts';
+import {
+    LabelCountFromJSON,
+    LabelCountFromJSONTyped,
+    LabelCountToJSON,
+    LabelCountToJSONTyped,
+} from './LabelCount.ts';
+
 /**
  * Document/page counts for one period (bin).
  * @export
@@ -117,6 +125,36 @@ export interface QueueCountStatPeriod {
     avgPctBlockedAll: number;
     /**
      * 
+     * @type {number}
+     * @memberof QueueCountStatPeriod
+     */
+    avgWeeksToFinalReview: number | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof QueueCountStatPeriod
+     */
+    avgWeeksInQueue: number | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof QueueCountStatPeriod
+     */
+    docsInQueueEnd: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof QueueCountStatPeriod
+     */
+    docsInCluster: number;
+    /**
+     * 
+     * @type {Array<LabelCount>}
+     * @memberof QueueCountStatPeriod
+     */
+    labelCounts: Array<LabelCount>;
+    /**
+     * 
      * @type {boolean}
      * @memberof QueueCountStatPeriod
      */
@@ -143,6 +181,11 @@ export function instanceOfQueueCountStatPeriod(value: object): value is QueueCou
     if (!('docsEnteredMissingRef' in value) || value['docsEnteredMissingRef'] === undefined) return false;
     if (!('avgPctBlocked' in value) || value['avgPctBlocked'] === undefined) return false;
     if (!('avgPctBlockedAll' in value) || value['avgPctBlockedAll'] === undefined) return false;
+    if (!('avgWeeksToFinalReview' in value) || value['avgWeeksToFinalReview'] === undefined) return false;
+    if (!('avgWeeksInQueue' in value) || value['avgWeeksInQueue'] === undefined) return false;
+    if (!('docsInQueueEnd' in value) || value['docsInQueueEnd'] === undefined) return false;
+    if (!('docsInCluster' in value) || value['docsInCluster'] === undefined) return false;
+    if (!('labelCounts' in value) || value['labelCounts'] === undefined) return false;
     if (!('legacyIncluded' in value) || value['legacyIncluded'] === undefined) return false;
     return true;
 }
@@ -173,6 +216,11 @@ export function QueueCountStatPeriodFromJSONTyped(json: any, ignoreDiscriminator
         'docsEnteredMissingRef': json['docs_entered_missing_ref'],
         'avgPctBlocked': json['avg_pct_blocked'],
         'avgPctBlockedAll': json['avg_pct_blocked_all'],
+        'avgWeeksToFinalReview': json['avg_weeks_to_final_review'],
+        'avgWeeksInQueue': json['avg_weeks_in_queue'],
+        'docsInQueueEnd': json['docs_in_queue_end'],
+        'docsInCluster': json['docs_in_cluster'],
+        'labelCounts': ((json['label_counts'] as Array<any>).map(LabelCountFromJSON)),
         'legacyIncluded': json['legacy_included'],
     };
 }
@@ -204,6 +252,11 @@ export function QueueCountStatPeriodToJSONTyped(value?: QueueCountStatPeriod | n
         'docs_entered_missing_ref': value['docsEnteredMissingRef'],
         'avg_pct_blocked': value['avgPctBlocked'],
         'avg_pct_blocked_all': value['avgPctBlockedAll'],
+        'avg_weeks_to_final_review': value['avgWeeksToFinalReview'],
+        'avg_weeks_in_queue': value['avgWeeksInQueue'],
+        'docs_in_queue_end': value['docsInQueueEnd'],
+        'docs_in_cluster': value['docsInCluster'],
+        'label_counts': ((value['labelCounts'] as Array<any>).map(LabelCountToJSON)),
         'legacy_included': value['legacyIncluded'],
     };
 }

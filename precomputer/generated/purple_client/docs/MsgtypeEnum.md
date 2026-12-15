@@ -1,7 +1,7 @@
 
 # MsgtypeEnum
 
-* `blank` - freeform * `finalreview` - final review notification * `publication` - publication announcement * `enqueuing` - enqueuing notification
+* `blank` - freeform * `finalreview` - final review notification * `publication` - publication announcement * `enqueuing` - enqueuing notification * `intake` - intake form
 
 ## Properties
 

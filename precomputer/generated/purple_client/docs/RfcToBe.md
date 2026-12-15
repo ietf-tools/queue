@@ -40,6 +40,7 @@ Name | Type
 `additionalEmails` | [Array&lt;AdditionalEmail&gt;](AdditionalEmail.md)
 `repository` | string
 `blockingReasons` | [Array&lt;RfcToBeBlockingReason&gt;](RfcToBeBlockingReason.md)
+`isBlocked` | boolean
 `streamManager` | [BaseDatatrackerPerson](BaseDatatrackerPerson.md)
 `isAprilFirstRfc` | boolean
 `rev` | string
@@ -84,6 +85,7 @@ const example = {
   "additionalEmails": null,
   "repository": null,
   "blockingReasons": null,
+  "isBlocked": null,
   "streamManager": null,
   "isAprilFirstRfc": null,
   "rev": null,

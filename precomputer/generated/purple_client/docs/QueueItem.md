@@ -26,6 +26,7 @@ Name | Type
 `finalApproval` | [Array&lt;FinalApproval&gt;](FinalApproval.md)
 `ianaStatus` | [IanaStatus](IanaStatus.md)
 `blockingReasons` | [Array&lt;RfcToBeBlockingReason&gt;](RfcToBeBlockingReason.md)
+`isBlocked` | boolean
 
 ## Example
 
@@ -53,6 +54,7 @@ const example = {
   "finalApproval": null,
   "ianaStatus": null,
   "blockingReasons": null,
+  "isBlocked": null,
 } satisfies QueueItem
 
 console.log(example)
