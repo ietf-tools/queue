@@ -1,6 +1,11 @@
 import { DateTime } from 'luxon'
 import { finalReviewPathBuilder } from './url'
-import { type LabelCommon, type QueueCommonItem, type ThemeColorCommon } from './validators'
+import {
+  type BlockingReason,
+  type LabelCommon,
+  type QueueCommonItem,
+  type ThemeColorCommon
+} from './validators'
 import { Anchor, BaseBadge, Icon, TimeStamp } from '#components'
 
 export const calculateEnqueuedAtData = (enqueuedAtJSDate: Date) => {
@@ -27,6 +32,7 @@ type RenderAssignmentsByRolesProps = {
   assignmentsByRoles: QueueCommonItem['assignmentsByRoles']
   pendingActivities: QueueCommonItem['pendingActivities']
   ianaStatus: QueueCommonItem['ianaStatus']
+  actionholderSet: QueueCommonItem['actionholderSet']
   finalReviewStartedAtIso?: QueueCommonItem['finalReviewStartedAtIso']
   hideLinkDetails: boolean
   linkFinalReviewsBy:
@@ -38,6 +44,7 @@ export const renderAssignmentsByRoles = ({
   assignmentsByRoles,
   pendingActivities,
   ianaStatus,
+  actionholderSet,
   finalReviewStartedAtIso,
   hideLinkDetails,
   linkFinalReviewsBy
@@ -93,11 +100,20 @@ export const renderAssignmentsByRoles = ({
     Boolean(ianaStatus?.slug === 'not_completed') &&
     assignmentsByRoles.some((assignmentsByRole) => assignmentsByRole.role === 'first_editor')
 
+  const openActionHolders = (actionholderSet ?? [])
+    .filter((actionHolder) => !actionHolder.completedIso)
+    .map((actionHolder) => actionHolder.body || actionHolder.person?.name)
+    .filter(Boolean)
+    .join(', ')
+
+  const blockingReasonText = ({ reason }: BlockingReason): string =>
+    reason.slug === 'actionholder_active' && openActionHolders
+      ? `${reason.name} (${openActionHolders})`
+      : reason.name
+
   const humanFriendlyRole = (assignmentByRole: AssignmentByRole): string => {
     if (assignmentByRole.role === 'blocked') {
-      const reasons = (assignmentByRole.blockingReasons ?? [])
-        .map((blockingReason) => blockingReason.reason.name)
-        .join(', ')
+      const reasons = (assignmentByRole.blockingReasons ?? []).map(blockingReasonText).join(', ')
       return reasons ? `blocked: ${reasons}` : 'blocked'
     }
     if (assignmentByRole.role === 'final_review_editor') {

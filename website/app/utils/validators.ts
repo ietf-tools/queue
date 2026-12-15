@@ -44,6 +44,7 @@ const DispositionCommonSchema = z.union([
 
 const BlockingReasonSchema = z.object({
   reason: z.object({
+    slug: z.string().optional(),
     name: z.string()
   })
 })

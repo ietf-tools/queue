@@ -123,7 +123,9 @@ export const getQueueCommon = async ({ api, params }: Props): Promise<QueueCommo
       // Purple sends only open reasons, so any reason means the document is blocked.
       const blockingReasons: BlockingReason[] = (queueItemBlockingReasons ?? []).flatMap(
         (blockingReason) =>
-          blockingReason.reason?.name ? [{ reason: { name: blockingReason.reason.name } }] : []
+          blockingReason.reason?.name
+            ? [{ reason: { slug: blockingReason.reason.slug, name: blockingReason.reason.name } }]
+            : []
       )
 
       return {
