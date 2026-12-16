@@ -21,12 +21,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
         disposition: 'in_progress',
         labels: [],
         clusters: [452],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Reference Not Received' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Reference Not Received' } }],
+        assignmentsByRoles: [],
         pages: 19,
         enqueuedAtIso: '2022-03-07T12:00:00.000Z',
         approvalLogMessages: [],
@@ -114,12 +111,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
             isComplexity: false
           }
         ],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Stream Hold' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Stream Hold' } }],
+        assignmentsByRoles: [],
         pages: 61,
         enqueuedAtIso: '2024-11-14T12:00:00.000Z',
         approvalLogMessages: [],
@@ -153,12 +147,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
         ],
         disposition: 'in_progress',
         labels: [],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Unresolved Action Holder' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Unresolved Action Holder' } }],
+        assignmentsByRoles: [],
         pages: 33,
         enqueuedAtIso: '2025-07-30T12:00:00.000Z',
         approvalLogMessages: [
@@ -246,12 +237,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
         ],
         disposition: 'in_progress',
         labels: [],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Unresolved Action Holder' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Unresolved Action Holder' } }],
+        assignmentsByRoles: [],
         pages: 73,
         enqueuedAtIso: '2025-09-04T12:00:00.000Z',
         approvalLogMessages: [
@@ -459,12 +447,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
         disposition: 'in_progress',
         labels: [],
         clusters: [552],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Reference Not Received' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Reference Not Received' } }],
+        assignmentsByRoles: [],
         pages: 16,
         enqueuedAtIso: '2025-08-28T12:00:00.000Z',
         approvalLogMessages: [],
@@ -494,12 +479,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
         disposition: 'in_progress',
         labels: [],
         clusters: [535],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Reference Not Received (2nd Generation)' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Reference Not Received (2nd Generation)' } }],
+        assignmentsByRoles: [],
         pages: 38,
         enqueuedAtIso: '2025-07-23T12:00:00.000Z',
         approvalLogMessages: [],
@@ -539,12 +521,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
         disposition: 'in_progress',
         labels: [],
         clusters: [535],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Reference Not Received' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Reference Not Received' } }],
+        assignmentsByRoles: [],
         pages: 101,
         enqueuedAtIso: '2025-02-25T12:00:00.000Z',
         approvalLogMessages: [],
@@ -594,12 +573,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
         disposition: 'in_progress',
         labels: [],
         clusters: [523],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Reference Not Received' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Reference Not Received' } }],
+        assignmentsByRoles: [],
         pages: 9,
         enqueuedAtIso: '2024-12-06T12:00:00.000Z',
         approvalLogMessages: [],
@@ -741,12 +717,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
           }
         ],
         clusters: [405],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Author Input Required' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Author Input Required' } }],
+        assignmentsByRoles: [],
         pages: 36,
         enqueuedAtIso: '2023-05-10T12:00:00.000Z',
         approvalLogMessages: [],
@@ -865,12 +838,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
         disposition: 'in_progress',
         labels: [],
         clusters: [517],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Reference Not Received' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Reference Not Received' } }],
+        assignmentsByRoles: [],
         pages: 126,
         enqueuedAtIso: '2025-05-12T12:00:00.000Z',
         approvalLogMessages: [],
@@ -1060,12 +1030,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
         disposition: 'in_progress',
         labels: [],
         clusters: [540],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Reference: First Edit Incomplete' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Reference: First Edit Incomplete' } }],
+        assignmentsByRoles: [],
         pages: 59,
         enqueuedAtIso: '2025-03-18T12:00:00.000Z',
         approvalLogMessages: [],
@@ -1180,12 +1147,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
           }
         ],
         clusters: [405],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Author Input Required' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Author Input Required' } }],
+        assignmentsByRoles: [],
         pages: 73,
         enqueuedAtIso: '2022-05-16T12:00:00.000Z',
         approvalLogMessages: [],
@@ -1231,12 +1195,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
         disposition: 'in_progress',
         labels: [],
         clusters: [540],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Reference Not Received' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Reference Not Received' } }],
+        assignmentsByRoles: [],
         pages: 124,
         enqueuedAtIso: '2025-03-18T12:00:00.000Z',
         approvalLogMessages: [],
@@ -1274,12 +1235,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
         disposition: 'in_progress',
         labels: [],
         clusters: [517],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Reference Not Received (2nd Generation)' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Reference Not Received (2nd Generation)' } }],
+        assignmentsByRoles: [],
         pages: 19,
         enqueuedAtIso: '2024-04-12T12:00:00.000Z',
         approvalLogMessages: [],
@@ -1309,12 +1267,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
         disposition: 'in_progress',
         labels: [],
         clusters: [517],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Reference Not Received' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Reference Not Received' } }],
+        assignmentsByRoles: [],
         pages: 55,
         enqueuedAtIso: '2024-02-23T12:00:00.000Z',
         approvalLogMessages: [],
@@ -1354,12 +1309,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
           }
         ],
         clusters: [405],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Author Input Required' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Author Input Required' } }],
+        assignmentsByRoles: [],
         pages: 74,
         enqueuedAtIso: '2023-06-21T12:00:00.000Z',
         approvalLogMessages: [],
@@ -1430,12 +1382,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
           }
         ],
         clusters: [405],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Reference: First Edit Incomplete' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Reference: First Edit Incomplete' } }],
+        assignmentsByRoles: [],
         pages: 81,
         enqueuedAtIso: '2022-05-16T12:00:00.000Z',
         approvalLogMessages: [],
@@ -1520,12 +1469,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
         disposition: 'in_progress',
         labels: [],
         clusters: [517],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Reference Not Received (2nd Generation)' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Reference Not Received (2nd Generation)' } }],
+        assignmentsByRoles: [],
         pages: 92,
         enqueuedAtIso: '2024-11-21T12:00:00.000Z',
         approvalLogMessages: [],
@@ -1556,12 +1502,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
         disposition: 'in_progress',
         labels: [],
         clusters: [535],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Reference Not Received (2nd Generation)' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Reference Not Received (2nd Generation)' } }],
+        assignmentsByRoles: [],
         pages: 20,
         enqueuedAtIso: '2025-07-23T12:00:00.000Z',
         approvalLogMessages: [],
@@ -1601,12 +1544,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
         disposition: 'in_progress',
         labels: [],
         clusters: [570],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Unresolved Action Holder' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Unresolved Action Holder' } }],
+        assignmentsByRoles: [],
         pages: 69,
         enqueuedAtIso: '2025-09-18T12:00:00.000Z',
         approvalLogMessages: [
@@ -1673,12 +1613,9 @@ test('Render queue.xml, validates against XSD schema', async () => {
         disposition: 'in_progress',
         labels: [],
         clusters: [535],
-        assignmentsByRoles: [
-          {
-            role: 'blocked',
-            blockingReasons: [{ reason: { name: 'Reference Not Received (2nd Generation)' } }]
-          }
-        ],
+        isBlocked: true,
+        blockingReasons: [{ reason: { name: 'Reference Not Received (2nd Generation)' } }],
+        assignmentsByRoles: [],
         pages: 11,
         enqueuedAtIso: '2025-02-25T12:00:00.000Z',
         approvalLogMessages: [],

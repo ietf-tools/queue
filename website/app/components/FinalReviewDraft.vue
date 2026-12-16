@@ -146,7 +146,7 @@ const AssignmentsAsRolesComponent = computed(() => {
   if (!props.queue) return null
   const item = props.queue.items.find(queueCommonItem => queueCommonItem.name === props.draftName)
   if (!item) return null
-  const { assignmentsByRoles, pendingActivities, ianaStatus, actionholderSet } = item
+  const { assignmentsByRoles, pendingActivities, ianaStatus, actionholderSet, isBlocked, blockingReasons } = item
   if (!assignmentsByRoles) return
 
   return renderAssignmentsByRoles({
@@ -154,6 +154,8 @@ const AssignmentsAsRolesComponent = computed(() => {
     pendingActivities,
     ianaStatus,
     actionholderSet,
+    isBlocked,
+    blockingReasons,
     hideLinkDetails: true,
     linkFinalReviewsBy: item.rfcNumber ? {
       type: 'RFC_NUMBER',

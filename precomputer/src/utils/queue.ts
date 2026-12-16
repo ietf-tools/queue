@@ -81,6 +81,7 @@ export const getQueueCommon = async ({ api, params }: Props): Promise<QueueCommo
         labels,
         assignmentSet,
         blockingReasons: queueItemBlockingReasons,
+        isBlocked,
         cluster,
         pages,
         enqueuedAt,
@@ -120,7 +121,7 @@ export const getQueueCommon = async ({ api, params }: Props): Promise<QueueCommo
         groupBy(publicAssignments, (assignment) => assignment.role)
       )
 
-      // Purple sends only open reasons, so any reason means the document is blocked.
+      // Purple sends only open reasons.
       const blockingReasons: BlockingReason[] = (queueItemBlockingReasons ?? []).flatMap(
         (blockingReason) =>
           blockingReason.reason?.name
@@ -147,25 +148,24 @@ export const getQueueCommon = async ({ api, params }: Props): Promise<QueueCommo
             isEditor: Boolean(isEditor)
           }
         }),
+        isBlocked: Boolean(isBlocked),
+        blockingReasons,
         assignmentsByRoles: [
-          ...(blockingReasons.length > 0 ? [{ role: 'blocked' as const, blockingReasons }] : []),
-          ...assignmentsByRole
-            .filter(([roleKey]) => roleKey !== 'blocked')
-            .map(([roleKey]): AssignmentsByRole => {
-              const { data: role, error } = AssignmentRoleSchema.safeParse(roleKey)
+          ...assignmentsByRole.map(([roleKey]): AssignmentsByRole => {
+            const { data: role, error } = AssignmentRoleSchema.safeParse(roleKey)
 
-              if (!role && error) {
-                const errorTitle = `Unknown role ${JSON.stringify(roleKey)} failed validation. Please add it to the schema and try again.`
-                console.error(errorTitle, error)
-                throw Error(errorTitle)
-              }
+            if (!role && error) {
+              const errorTitle = `Unknown role ${JSON.stringify(roleKey)} failed validation. Please add it to the schema and try again.`
+              console.error(errorTitle, error)
+              throw Error(errorTitle)
+            }
 
-              return {
-                role,
-                roleName: publicAssignments.find((assignment) => assignment.role === roleKey)
-                  ?.roleName
-              }
-            })
+            return {
+              role,
+              roleName: publicAssignments.find((assignment) => assignment.role === roleKey)
+                ?.roleName
+            }
+          })
         ],
         clusters: typeof clusterNumber === 'number' ? [clusterNumber] : undefined,
         enqueuedAtIso: enqueuedAt?.toISOString(),

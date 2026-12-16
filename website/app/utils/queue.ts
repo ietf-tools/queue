@@ -33,7 +33,8 @@ type RenderAssignmentsByRolesProps = {
   pendingActivities: QueueCommonItem['pendingActivities']
   ianaStatus: QueueCommonItem['ianaStatus']
   actionholderSet: QueueCommonItem['actionholderSet']
-  finalReviewStartedAtIso?: QueueCommonItem['finalReviewStartedAtIso']
+  isBlocked: QueueCommonItem['isBlocked']
+  blockingReasons: QueueCommonItem['blockingReasons']
   hideLinkDetails: boolean
   linkFinalReviewsBy:
     | { type: 'RFC_NUMBER'; rfcNumber: number }
@@ -45,7 +46,8 @@ export const renderAssignmentsByRoles = ({
   pendingActivities,
   ianaStatus,
   actionholderSet,
-  finalReviewStartedAtIso,
+  isBlocked,
+  blockingReasons,
   hideLinkDetails,
   linkFinalReviewsBy
 }: RenderAssignmentsByRolesProps) => {
@@ -69,29 +71,20 @@ export const renderAssignmentsByRoles = ({
     'final_review_editor'
   ]
 
-  const isBlocked = assignmentsByRolesFiltered.some(
-    (assignmentByRole) => assignmentByRole.role === 'blocked'
-  )
-
-  // A block withdraws the final_review_editor assignment, so the block alone would
-  // hide that the document is in Final Review.
-  const isBlockedInFinalReview =
-    isBlocked &&
-    Boolean(finalReviewStartedAtIso) &&
-    !assignmentsByRoles.some(
-      (assignmentsByRole) => assignmentsByRole.role === 'final_review_editor'
-    )
-
   const finalReviewHref =
     linkFinalReviewsBy.type === 'RFC_NUMBER'
       ? rfcFinalReviewPathBuilder(linkFinalReviewsBy.rfcNumber)
       : finalReviewPathBuilder(linkFinalReviewsBy.draftName)
 
   const finalReviewLink = () =>
-    h(Anchor, { href: finalReviewHref, title: 'Final Review details' }, () =>
+    h(Anchor, { href: finalReviewHref, title: 'Final Review details', class: 'group' }, () =>
       h(BaseBadge, { color: getRoleColor('final_review_editor') }, () => [
-        'In Final Review',
-        h(Icon, { name: 'heroicons:chevron-right', class: 'h-3 w-3 ml-0.5' })
+        h('span', { class: 'underline' }, 'In Final Review'),
+        h(Icon, {
+          name: 'heroicons:chevron-right',
+          class:
+            'h-3 w-3 ml-0.5 transition-transform group-hover:translate-x-0.5 group-focus:translate-x-0.5'
+        })
       ])
     )
 
@@ -111,11 +104,12 @@ export const renderAssignmentsByRoles = ({
       ? `${reason.name} (${openActionHolders})`
       : reason.name
 
+  const blockedBadge = () => {
+    const reasons = (blockingReasons ?? []).map(blockingReasonText).join(', ')
+    return h(BaseBadge, { color: 'red' }, () => (reasons ? `blocked: ${reasons}` : 'blocked'))
+  }
+
   const humanFriendlyRole = (assignmentByRole: AssignmentByRole): string => {
-    if (assignmentByRole.role === 'blocked') {
-      const reasons = (assignmentByRole.blockingReasons ?? []).map(blockingReasonText).join(', ')
-      return reasons ? `blocked: ${reasons}` : 'blocked'
-    }
     if (assignmentByRole.role === 'final_review_editor') {
       return 'In Final Review'
     }
@@ -129,9 +123,6 @@ export const renderAssignmentsByRoles = ({
 
   return h('ul', { class: 'inline-flex flex-wrap items-center gap-1' }, [
     isIANAHold ? 'IANA hold' : undefined,
-    isBlockedInFinalReview && hideLinkDetails !== true
-      ? h('li', { class: 'inline-flex flex-wrap items-center gap-1' }, finalReviewLink())
-      : undefined,
     !isBlocked && pendingActivities
       ? pendingActivities
           .filter((pendingActivity) => {
@@ -175,14 +166,15 @@ export const renderAssignmentsByRoles = ({
           ? finalReviewLink()
           : badge
       ])
-    })
+    }),
+    isBlocked
+      ? h('li', { class: 'inline-flex flex-wrap items-center gap-1' }, blockedBadge())
+      : undefined
   ])
 }
 
 export const getRoleColor = (role: AssignmentByRole['role']): ThemeColorCommon => {
   switch (role) {
-    case 'blocked':
-      return 'red'
     case 'enqueuer':
       return 'yellow'
     case 'first_editor':

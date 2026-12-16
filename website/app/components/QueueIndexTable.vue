@@ -175,7 +175,8 @@ const columns = [
         pendingActivities: data.row.original.pendingActivities,
         ianaStatus: data.row.original.ianaStatus,
         actionholderSet: data.row.original.actionholderSet,
-        finalReviewStartedAtIso: data.row.original.finalReviewStartedAtIso,
+        isBlocked: data.row.original.isBlocked,
+        blockingReasons: data.row.original.blockingReasons,
         hideLinkDetails: false,
         linkFinalReviewsBy: data.row.original.rfcNumber
           ? {
@@ -207,7 +208,8 @@ const columns = [
           pendingActivities: row.pendingActivities,
           ianaStatus: row.ianaStatus,
           actionholderSet: row.actionholderSet,
-          finalReviewStartedAtIso: row.finalReviewStartedAtIso,
+          isBlocked: row.isBlocked,
+          blockingReasons: row.blockingReasons,
           hideLinkDetails: false,
           linkFinalReviewsBy: row.rfcNumber
             ? {
