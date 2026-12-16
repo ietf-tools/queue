@@ -149,23 +149,21 @@ export const getQueueCommon = async ({ api, params }: Props): Promise<QueueCommo
         }),
         assignmentsByRoles: [
           ...(blockingReasons.length > 0 ? [{ role: 'blocked' as const, blockingReasons }] : []),
-          ...assignmentsByRole
-            .filter(([roleKey]) => roleKey !== 'blocked')
-            .map(([roleKey]): AssignmentsByRole => {
-              const { data: role, error } = AssignmentRoleSchema.safeParse(roleKey)
+          ...assignmentsByRole.map(([roleKey]): AssignmentsByRole => {
+            const { data: role, error } = AssignmentRoleSchema.safeParse(roleKey)
 
-              if (!role && error) {
-                const errorTitle = `Unknown role ${JSON.stringify(roleKey)} failed validation. Please add it to the schema and try again.`
-                console.error(errorTitle, error)
-                throw Error(errorTitle)
-              }
+            if (!role && error) {
+              const errorTitle = `Unknown role ${JSON.stringify(roleKey)} failed validation. Please add it to the schema and try again.`
+              console.error(errorTitle, error)
+              throw Error(errorTitle)
+            }
 
-              return {
-                role,
-                roleName: publicAssignments.find((assignment) => assignment.role === roleKey)
-                  ?.roleName
-              }
-            })
+            return {
+              role,
+              roleName: publicAssignments.find((assignment) => assignment.role === roleKey)
+                ?.roleName
+            }
+          })
         ],
         clusters: typeof clusterNumber === 'number' ? [clusterNumber] : undefined,
         enqueuedAtIso: enqueuedAt?.toISOString(),

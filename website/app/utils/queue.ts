@@ -33,7 +33,6 @@ type RenderAssignmentsByRolesProps = {
   pendingActivities: QueueCommonItem['pendingActivities']
   ianaStatus: QueueCommonItem['ianaStatus']
   actionholderSet: QueueCommonItem['actionholderSet']
-  finalReviewStartedAtIso?: QueueCommonItem['finalReviewStartedAtIso']
   hideLinkDetails: boolean
   linkFinalReviewsBy:
     | { type: 'RFC_NUMBER'; rfcNumber: number }
@@ -45,7 +44,6 @@ export const renderAssignmentsByRoles = ({
   pendingActivities,
   ianaStatus,
   actionholderSet,
-  finalReviewStartedAtIso,
   hideLinkDetails,
   linkFinalReviewsBy
 }: RenderAssignmentsByRolesProps) => {
@@ -72,15 +70,6 @@ export const renderAssignmentsByRoles = ({
   const isBlocked = assignmentsByRolesFiltered.some(
     (assignmentByRole) => assignmentByRole.role === 'blocked'
   )
-
-  // A block withdraws the final_review_editor assignment, so the block alone would
-  // hide that the document is in Final Review.
-  const isBlockedInFinalReview =
-    isBlocked &&
-    Boolean(finalReviewStartedAtIso) &&
-    !assignmentsByRoles.some(
-      (assignmentsByRole) => assignmentsByRole.role === 'final_review_editor'
-    )
 
   const finalReviewHref =
     linkFinalReviewsBy.type === 'RFC_NUMBER'
@@ -129,9 +118,6 @@ export const renderAssignmentsByRoles = ({
 
   return h('ul', { class: 'inline-flex flex-wrap items-center gap-1' }, [
     isIANAHold ? 'IANA hold' : undefined,
-    isBlockedInFinalReview && hideLinkDetails !== true
-      ? h('li', { class: 'inline-flex flex-wrap items-center gap-1' }, finalReviewLink())
-      : undefined,
     !isBlocked && pendingActivities
       ? pendingActivities
           .filter((pendingActivity) => {
