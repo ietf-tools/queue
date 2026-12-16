@@ -56,7 +56,6 @@ export type BlockingReason = z.infer<typeof BlockingReasonSchema>
 // })
 
 export const AssignmentRoleSchema = z.union([
-  z.literal('blocked'),
   z.literal('enqueuer'),
   z.literal('first_editor'),
   z.literal('final_review_editor'),
@@ -69,8 +68,7 @@ export const AssignmentRoleSchema = z.union([
 
 const AssignmentsByRoleSchema = z.object({
   role: AssignmentRoleSchema,
-  roleName: z.string().optional(),
-  blockingReasons: BlockingReasonSchema.array().optional()
+  roleName: z.string().optional()
   // assignments: AssignmentSchema.array(),
 })
 
@@ -189,6 +187,8 @@ export const QueueCommonItemSchema = z.object({
   finalApprovals: FinalApprovalSchema.array().optional(),
   authors: AuthorCommonSchema.array(),
   actionholderSet: ActionHolderSchema.array().optional(),
+  isBlocked: z.boolean().optional(),
+  blockingReasons: BlockingReasonSchema.array().optional(),
   disposition: DispositionCommonSchema,
   deadlineIso: z.string().optional(), // ISO date
   labels: LabelCommonSchema.array().optional(),

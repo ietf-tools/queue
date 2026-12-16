@@ -74,6 +74,8 @@ const renderStatus = (item: QueueCommonItem) =>
     pendingActivities: item.pendingActivities,
     ianaStatus: item.ianaStatus,
     actionholderSet: item.actionholderSet,
+    isBlocked: item.isBlocked,
+    blockingReasons: item.blockingReasons,
     hideLinkDetails: true,
     linkFinalReviewsBy: item.rfcNumber
       ? { type: 'RFC_NUMBER', rfcNumber: item.rfcNumber }
