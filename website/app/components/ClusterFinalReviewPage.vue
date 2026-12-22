@@ -32,7 +32,7 @@
     <div v-if="finalReviewCluster" v-for="(draft, index) in sortedItems" :key="draft.name"
       class="mb-6 mx-2">
       <FinalReviewDraft heading-level="2" :draft-name="draft.name" :queue="finalReviewCluster"
-        :id="makeDomId(draft.name)" />
+        :id="makeDomId(draft.name)" :link-to-cluster-final-review="false" />
       <RpcHr v-if="index < sortedItems.length" class="mt-8" />
     </div>
 
