@@ -27,7 +27,9 @@
 
     <p v-if="finalReviewDraft.clusters" class="text-sm">This document is part of
       <template v-for="(cluster, index) in finalReviewDraft.clusters">
-        <Anchor :href="clusterNumberPathBuilder(cluster)" :class="`${ANCHOR_TAILWIND_STYLE} font-bold`">
+        <Anchor
+          :href="finalReviewDraftClusterPathBuilder(cluster, props.linkToClusterFinalReview)"
+          :class="`${ANCHOR_TAILWIND_STYLE} font-bold`">
           <span class="sr-only">Cluster </span>
           <Icon name="pajamas:group" title="Cluster" class="h-4 w-4 align-middle inline-block mr-1" />{{ cluster }}
         </Anchor>
@@ -76,6 +78,7 @@ import { DateTime } from 'luxon'
 import { renderAssignmentsByRoles } from '../utils/queue'
 import { COMMA, NBSP } from '../utils/strings'
 import Label from './Label.vue'
+import { finalReviewDraftClusterPathBuilder } from '~/utils/final-review'
 import type { FinalReviewDraft, RenderableApprovalLogMessage } from '~/utils/final-review'
 import Linkify from './Linkify.vue'
 
@@ -84,9 +87,12 @@ type Props = {
   headingLevel: HeadingLevel
   draftName: string
   queue: QueueCommon
+  linkToClusterFinalReview?: boolean
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  linkToClusterFinalReview: false
+})
 
 const headingLevelPlusOne = computed((): HeadingLevel => {
   return (
