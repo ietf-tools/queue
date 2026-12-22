@@ -1,6 +1,6 @@
 <template>
   <FinalReviewDraft v-if="queueItem && draftQueue" :id="`rfc${props.rfcNumber}`" heading-level="1"
-    :draft-name="queueItem.name" :queue="draftQueue" />
+    :draft-name="queueItem.name" :queue="draftQueue" :link-to-cluster-final-review="true" />
   <RpcHr class="mt-12" />
   <p v-if="queueIndex?.timestampIso" class="mt-8 text-sm italic text-gray-600 dark:text-gray-400">
     Last updated
